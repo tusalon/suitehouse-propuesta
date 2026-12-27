@@ -189,12 +189,12 @@ footer b{color:var(--espresso);font-weight:600}
   .findings li{padding:6pt 0}
   .shots{grid-template-columns:1fr 1fr;gap:12pt;margin-top:16pt}
   .shots img{border-color:var(--linea);border-radius:10px}
-  .phones{max-width:300pt;gap:10pt;margin-top:4pt}
+  .phones{max-width:236pt;gap:10pt;margin-top:4pt}
   .phones img{border-radius:12px}
   .nums{grid-template-columns:repeat(4,1fr);gap:12pt;margin-top:18pt;padding-top:14pt;border-top-color:var(--linea)}
   .nums dt{font-size:22pt;color:var(--espresso)}
   .nums dd{font-size:9pt;color:var(--gris);margin-top:5pt}
-  .note{font-size:9pt;margin-top:12pt;max-width:none}
+  .note{font-size:9pt;margin-top:12pt;max-width:none;break-inside:avoid}
   main>section:nth-of-type(3),main>section:nth-of-type(4),#mejoras,main>section:nth-of-type(7),main>section.close{break-before:page}
   h1,h2,h3,h4{break-inside:avoid}
   .group{margin:16pt 0 5pt;font-size:8pt;padding-bottom:6pt}
