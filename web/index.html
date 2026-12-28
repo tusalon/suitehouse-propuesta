@@ -437,11 +437,14 @@
         <p class="err" id="f-err" role="alert" hidden></p>
         <button class="btn" type="submit"><span data-i18n="form.send">Request my tour</span> <span class="arr" aria-hidden="true">→</span></button>
         <p class="fine" data-i18n="form.fine">We only use your details to reply to this request.</p>
+        <p class="fine cal"><span data-i18n="form.cal">Prefer to pick your time now? Book on Calendly:</span> <span class="cal-links"><a href="https://calendly.com/suitehouse/tour-suite-house-pines" target="_blank" rel="noopener">Pembroke Pines</a> · <a href="https://calendly.com/suitehouse/tour-suite-house-doral" target="_blank" rel="noopener">Doral</a></span></p>
       </form>
       <div class="form form-ok" id="tour-ok" role="status" tabindex="-1" hidden>
         <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
         <h3 id="ok-title"></h3>
         <p id="ok-text"></p>
+        <a class="btn cal-btn" id="ok-cal" href="https://calendly.com/suitehouse/tour-suite-house-pines" target="_blank" rel="noopener"><span data-i18n="form.calbtn">Choose day and time</span> <span class="arr" aria-hidden="true">→</span></a>
+        <p class="fine" id="ok-cal-note" data-i18n="form.calnote">Opens Suite House's current Calendly calendar in a new tab.</p>
         <p class="demo" data-i18n="form.demo">Preview only: nothing was sent. On the live website, this request reaches the leasing team by email and is saved to a list of leads.</p>
         <button class="btn outline small" type="button" id="ok-back" data-i18n="form.back">Send another request</button>
       </div>

@@ -136,6 +136,11 @@
     var what = form.suite.value ? t.one.replace('{s}', form.suite.value) : t.any;
     $('#ok-title').textContent = t.okTitle.replace('{name}', form.first.value.trim());
     $('#ok-text').textContent = t.okText.replace('{what}', what).replace('{loc}', form.loc.value).replace('{meet}', form.meet.value === 'call' ? t.call : t.tour);
+    /* El botón del calendario abre el tour de la sede elegida en el Calendly actual de Suite House.
+       Solo aparece si se pidió visita en persona. */
+    var cal = $('#ok-cal'), calNote = $('#ok-cal-note'), inPerson = form.meet.value !== 'call';
+    cal.href = 'https://calendly.com/suitehouse/' + (form.loc.value === 'Doral' ? 'tour-suite-house-doral' : 'tour-suite-house-pines');
+    cal.hidden = !inPerson; calNote.hidden = !inPerson;
     form.hidden = true; ok.hidden = false;
     var box = ok.closest('.rv'); if (box) box.classList.add('on');
     ok.focus();

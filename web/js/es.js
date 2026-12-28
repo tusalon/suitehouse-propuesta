@@ -196,6 +196,9 @@ window.SH_ES = {
   "form.fine": "Solo usamos tus datos para responder a esta solicitud.",
   "form.demo": "Vista previa: no se envió nada. En la web real, esta solicitud llega por correo al equipo de leasing y se guarda en una lista de interesados.",
   "form.back": "Enviar otra solicitud",
+  "form.cal": "¿Prefieres elegir la hora ahora? Reserva en Calendly:",
+  "form.calbtn": "Elegir día y hora",
+  "form.calnote": "Abre el calendario actual de Suite House en Calendly, en una pestaña nueva.",
 
   "foot.rights": "Todos los derechos reservados.",
   "foot.credit": "Propuesta de web por",
