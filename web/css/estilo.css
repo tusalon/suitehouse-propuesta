@@ -1,3 +1,7 @@
+/* Fuentes de suitehouseandco.com, cargadas desde su web (solo en la muestra) */
+@font-face{font-family:"SH Leony";src:url("https://static.wixstatic.com/ufonts/870128_5b10ed3defd94c7eab4c83bdc15b9359/woff2/file.woff2") format("woff2"),url("https://static.wixstatic.com/ufonts/870128_5b10ed3defd94c7eab4c83bdc15b9359/woff/file.woff") format("woff");font-display:swap}
+@font-face{font-family:"SH Elgraine";src:url("https://static.wixstatic.com/ufonts/50af71_6445ca56b77e4c9d968f94dc73d6aef9/woff2/file.woff2") format("woff2"),url("https://static.wixstatic.com/ufonts/50af71_6445ca56b77e4c9d968f94dc73d6aef9/woff/file.woff") format("woff");font-display:swap}
+@font-face{font-family:"SH Glacial";src:url("https://static.wixstatic.com/ufonts/0db6a8_7d9658992ed449eca90e138121827d8e/woff2/file.woff2") format("woff2"),url("https://static.wixstatic.com/ufonts/0db6a8_7d9658992ed449eca90e138121827d8e/woff/file.woff") format("woff");font-display:swap}
 /* Suite House & Co — propuesta de rediseño · LR Agency
    Dirección: lujo sereno (piedra cálida, blanco roto, verde oliva), editorial y arquitectónico.
    Firma: ventanas en cápsula + colección de suites por ciudad + sello giratorio. */
@@ -9,8 +13,9 @@
   --on-night:#f3efe6; --muted-night:rgba(243,239,230,.72); --line-night:rgba(243,239,230,.18);
   --olive:#838468; --olive-deep:#5a5c43; --sand:#d8cdb9;
 
-  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
-  --sans:"Jost",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:"SH Leony","Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --text:"SH Elgraine","Jost",system-ui,sans-serif;
+  --sans:"SH Glacial","Jost",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --fs-hero:clamp(46px,7vw,100px);
   --fs-h2:clamp(36px,5.4vw,68px);
   --fs-h3:clamp(22px,2.4vw,28px);
@@ -40,7 +45,7 @@ img{height:auto}
 a{color:inherit}
 ul{list-style:none}
 button{font:inherit;color:inherit}
-h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.012em;text-wrap:balance;overflow-wrap:normal}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.012em;text-wrap:balance;overflow-wrap:normal}
 p{text-wrap:pretty}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
 .wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--gutter)}
@@ -378,3 +383,14 @@ html.js .rv,html.js .rv.on{opacity:1;transform:none;transition:none}
   .hero .perks{order:4}
   .hero .demo-note{order:5}
 }
+
+/* Elgraine es muy fina: solo en entradillas grandes y en tinta plena */
+.lede,.first{font-family:var(--text);font-size:clamp(22px,1vw + 16px,25px)}
+.lede,.hero .lede,.first{color:var(--ink)}
+.on-dark .lede{color:inherit}
+/* Leony y Elgraine son muy finas: datos, preguntas y texto sobre oscuro van en Glacial */
+.dato a,.dato span{font-family:var(--sans);font-size:clamp(19px,1.6vw,23px)}
+summary,.hero-place{font-family:var(--sans);font-weight:400}
+summary{font-size:clamp(18px,1.5vw,21px)}
+.hero-place{font-size:clamp(19px,1.8vw,24px)}
+.on-dark .lede{font-family:var(--sans);font-size:clamp(18px,1vw + 12px,21px)}
