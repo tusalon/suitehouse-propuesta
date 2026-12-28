@@ -54,36 +54,30 @@
   }
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  /* Aparición al hacer scroll y contadores */
-  var hasIO = 'IntersectionObserver' in window;
-  if (hasIO) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
-    $$('.rv').forEach(function (el) { io.observe(el); });
-
+  if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { tourVisible = es[0].isIntersecting; onScroll(); }, { threshold: .12 }).observe(tour);
-
-    if (!quiet) {
-      var cu = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          cu.unobserve(e.target);
-          var b = e.target, n = +b.getAttribute('data-count'), t0 = null;
-          (function step(t) {
-            t0 = t0 || t;
-            var k = Math.min(1, (t - t0) / 1200);
-            b.textContent = Math.round(n * (1 - Math.pow(1 - k, 3)));
-            if (k < 1) requestAnimationFrame(step);
-          })(performance.now());
-        });
-      }, { threshold: .6 });
-      $$('[data-count]').forEach(function (b) { cu.observe(b); });
-    }
-  } else {
-    $$('.rv').forEach(function (el) { el.classList.add('on'); });
   }
   onScroll();
+
+  /* La marca que se desliza entre opciones (sedes, idioma) */
+  var thumbs = [];
+  function addThumb(box, sel) {
+    var t = d.createElement('span');
+    t.className = 'thumb'; t.setAttribute('aria-hidden', 'true');
+    box.insertBefore(t, box.firstChild);
+    box.classList.add('thumbed');
+    thumbs.push({ box: box, sel: sel, el: t });
+  }
+  function moveThumbs(live) {
+    thumbs.forEach(function (t) {
+      var on = $(t.sel, t.box); if (!on) return;
+      t.el.classList.toggle('live', !!live);
+      t.el.style.width = on.offsetWidth + 'px';
+      t.el.style.height = on.offsetHeight + 'px';
+      t.el.style.transform = 'translate(' + on.offsetLeft + 'px,' + on.offsetTop + 'px)';
+    });
+  }
+  function replay(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 
   /* Idioma: el inglés vive en el HTML; el español, en js/es.js */
   var ES = window.SH_ES || {};
@@ -109,7 +103,7 @@
     $$('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
     if (save) { try { localStorage.setItem('sh-lang', lang); } catch (e) { /* sin almacenamiento */ } }
   }
-  $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'), true); }); });
+  $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'), true); moveThumbs(true); }); });
   var wanted = null;
   try { wanted = new URLSearchParams(location.search).get('lang') || localStorage.getItem('sh-lang'); } catch (e) { /* nada */ }
   if (wanted === 'es') setLang('es', false);
@@ -117,8 +111,18 @@
   /* «Solicitar esta suite» deja la suite elegida en el formulario */
   var form = $('#tour-form'), ok = $('#tour-ok'), err = $('#f-err');
   $$('[data-suite]').forEach(function (a) {
-    a.addEventListener('click', function () { form.suite.value = a.getAttribute('data-suite'); showForm(); });
+    a.addEventListener('click', function () { form.suite.value = a.getAttribute('data-suite'); showForm(); markSuite(); });
   });
+
+  /* Al llegar al formulario, el campo de la suite avisa de que ya está elegida */
+  function markSuite() {
+    if (quiet || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect(); replay(form.suite, 'picked');
+    }, { threshold: 1 });
+    io.observe(form.suite);
+  }
 
   /* Sedes: las dos pestañas de arriba. ?loc=doral abre Doral directamente (ficha de Google, anuncios) */
   var SEDES = {
@@ -147,7 +151,11 @@
     a.addEventListener('click', function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
-      setSede(a.getAttribute('data-loc'));
+      if (a.getAttribute('data-loc') !== sede) {
+        setSede(a.getAttribute('data-loc'));
+        moveThumbs(true);
+        $$('[data-sede]:not([hidden]),.hero-place').forEach(function (el) { replay(el, 'swap'); });
+      }
       showForm();
       try {
         var u = new URL(location.href);
@@ -156,7 +164,7 @@
       } catch (e2) { /* sin historial */ }
     });
   });
-  form.loc.addEventListener('change', function () { setSede(form.loc.value); });
+  form.loc.addEventListener('change', function () { setSede(form.loc.value); moveThumbs(true); });
   var slug = null;
   try { slug = new URLSearchParams(location.search).get('loc'); } catch (e) { /* nada */ }
   setSede(slug === 'doral' ? 'Doral' : 'Pembroke Pines');
@@ -184,10 +192,53 @@
     cal.href = 'https://calendly.com/suitehouse/' + (form.loc.value === 'Doral' ? 'tour-suite-house-doral' : 'tour-suite-house-pines');
     cal.hidden = !inPerson; calNote.hidden = !inPerson;
     form.hidden = true; ok.hidden = false;
-    var box = ok.closest('.rv'); if (box) box.classList.add('on');
     ok.focus();
   });
   $('#ok-back').addEventListener('click', function () { form.reset(); form.loc.value = sede; showForm(); form.first.focus(); });
+
+  /* Movimiento: la entrada de la portada y las dos fotos que se abren */
+  addThumb($('.sedes'), 'a[aria-current="true"]');
+  addThumb($('.lang'), 'button[aria-pressed="true"]');
+  moveThumbs(false);
+  window.addEventListener('resize', function () { moveThumbs(false); });
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { moveThumbs(false); });
+  $$('#links > *').forEach(function (el, i) { el.style.setProperty('--i', i); });
+
+  var h1 = $('#h-hero'), photo = $('.hero-photo');
+  function whenLoaded(img, fn) {
+    if (img.complete) return fn();
+    img.addEventListener('load', fn, { once: true });
+    img.addEventListener('error', fn, { once: true });
+  }
+  if (!quiet) {
+    var words = h1.textContent.trim().split(/\s+/);
+    h1.textContent = '';
+    words.forEach(function (w, i) {
+      var out = d.createElement('span'), inn = d.createElement('span');
+      out.className = 'w'; inn.textContent = w; inn.style.setProperty('--i', i);
+      out.appendChild(inn);
+      if (i) h1.appendChild(d.createTextNode(' '));
+      h1.appendChild(out);
+    });
+    /* Espera a la letra de la marca, pero nunca más de 0,4 s */
+    var go = function () { h1.classList.add('ready'); };
+    if (d.fonts && d.fonts.load) d.fonts.load('1em "SH Leony"').then(go, go);
+    setTimeout(go, 400);
+  } else { h1.classList.add('ready'); }
+  whenLoaded($('img', photo), function () { photo.classList.add('on'); });
+
+  var curtains = $$('.curtain');
+  if ('IntersectionObserver' in window) {
+    /* Se observa el marco, no la foto: el navegador no ve lo que está recortado por su propia cortina */
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        cio.unobserve(e.target);
+        whenLoaded($('img', e.target), function () { e.target.classList.add('on'); });
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: .15 });
+    curtains.forEach(function (el) { cio.observe(el); });
+  } else { curtains.forEach(function (el) { el.classList.add('on'); }); }
 
   /* Normas en una ventana */
   var dlg = $('#policies');
