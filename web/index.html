@@ -315,24 +315,51 @@
       <h2 id="h-pros" class="rv d1" data-i18n="pros.h2">Find your pro <em>inside the House.</em></h2>
       <p class="lede rv d2" data-i18n="pros.lede">Get inspired and find great professionals in the world of beauty.</p>
     </header>
-    <div class="pros-grid">
-      <div class="pro-col rv">
-        <h3 data-i18n="pros.c1">Manicure</h3>
-        <div class="pro"><span class="av" aria-hidden="true">SH</span><div><b data-i18n="pros.name">Professional name</b><span data-i18n="pros.sub">Services and Instagram</span></div><span class="go" data-i18n="pros.book">Book</span></div>
-        <div class="pro"><span class="av" aria-hidden="true">SH</span><div><b data-i18n="pros.name">Professional name</b><span data-i18n="pros.sub">Services and Instagram</span></div><span class="go" data-i18n="pros.book">Book</span></div>
+    <p class="demo-note" data-i18n="pros.aviso">Design example. The businesses, people, photos, ratings and prices are made up. The photos were created with artificial intelligence and do not show real people.</p>
+    <div class="m-ventanas" id="m-ventanas" role="group"></div>
+
+    <div class="m-lista" id="m-lista">
+      <div class="m-cabeza">
+        <div>
+          <h3 id="m-titulo"></h3>
+          <p class="m-cuenta" id="m-cuenta" role="status"></p>
+        </div>
+        <button type="button" class="m-enlace" id="m-limpiar" data-i18n="pros.limpiar" hidden>See all</button>
       </div>
-      <div class="pro-col rv d1">
-        <h3 data-i18n="pros.c2">Make-up</h3>
-        <div class="pro"><span class="av" aria-hidden="true">SH</span><div><b data-i18n="pros.name">Professional name</b><span data-i18n="pros.sub">Services and Instagram</span></div><span class="go" data-i18n="pros.book">Book</span></div>
-        <div class="pro"><span class="av" aria-hidden="true">SH</span><div><b data-i18n="pros.name">Professional name</b><span data-i18n="pros.sub">Services and Instagram</span></div><span class="go" data-i18n="pros.book">Book</span></div>
+      <div class="m-filtros">
+        <div class="m-seg" id="m-sede" role="group"></div>
+        <div class="m-seg" id="m-tipo" role="group"></div>
+        <label class="m-busca"><span class="sr" data-i18n="pros.busca">Search by name or service</span><input type="search" id="m-q" autocomplete="off" enterkeyhint="search"></label>
       </div>
-      <div class="pro-col rv d2">
-        <h3 data-i18n="pros.c3">Hair salon</h3>
-        <div class="pro"><span class="av" aria-hidden="true">SH</span><div><b data-i18n="pros.name">Professional name</b><span data-i18n="pros.sub">Services and Instagram</span></div><span class="go" data-i18n="pros.book">Book</span></div>
-        <div class="pro"><span class="av" aria-hidden="true">SH</span><div><b data-i18n="pros.name">Professional name</b><span data-i18n="pros.sub">Services and Instagram</span></div><span class="go" data-i18n="pros.book">Book</span></div>
+      <div class="m-rejilla" id="m-rejilla"></div>
+      <div class="m-mas"><button type="button" class="btn" id="m-mas"></button></div>
+      <div class="m-vacio" id="m-vacio" hidden>
+        <p class="lede" data-i18n="pros.vacio">No one matches that combination. Try the other location or remove a filter.</p>
+        <button type="button" class="btn outline" id="m-limpiar2" data-i18n="pros.limpiar">See all</button>
       </div>
     </div>
-    <p class="demo-note rv" data-i18n="pros.note">Layout preview: each member gets a profile with photo, services and a booking link.</p>
+
+    <div class="m-tablero">
+      <header>
+        <h3 data-i18n="pros.tab">The lobby board</h3>
+        <p data-i18n="pros.tabp">Every suite and who works in it, like the board at a building’s front door.</p>
+      </header>
+      <div class="m-tab">
+        <div class="m-filas" id="m-filas"></div>
+        <div class="m-vista" id="m-vista" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="m-tuya">
+      <div class="curtain"><div class="cut"><img src="img/miembros/thais-3.webp" alt="" width="760" height="950" loading="lazy"></div></div>
+      <div>
+        <h3 data-i18n="pros.tu">This is how your business looks in the House</h3>
+        <p data-i18n="pros.tup">Every professional gets a page of their own to share on Instagram. It takes three things: photos of your work, your services with price and duration, and the booking link you already use.</p>
+        <button type="button" class="btn" data-abre="thais" data-i18n="pros.tub">See a sample page</button>
+        <p class="m-pie" data-i18n="pros.pie">Each business is independent and sets its own hours and prices.</p>
+      </div>
+    </div>
+    <noscript><p>The sample directory needs JavaScript.</p></noscript>
   </div>
 </section>
 
@@ -477,6 +504,9 @@
   <a class="btn" href="#book" data-i18n="cta.tour">Book a tour</a>
 </div>
 
+<dialog class="m-ficha" id="m-ficha" aria-labelledby="m-nombre"><div class="m-hoja" id="m-hoja"></div></dialog>
+<div class="m-toast" id="m-toast" role="status" popover="manual"></div>
+
 <dialog class="sheet" id="policies" aria-labelledby="pol-title">
   <button class="x" type="button" id="close-policies" aria-label="Close">×</button>
   <div class="body" data-i18n="policies">
@@ -516,5 +546,6 @@
 
 <script src="js/es.js" defer></script>
 <script src="js/app.js" defer></script>
+<script src="js/miembros.js" defer></script>
 </body>
 </html>

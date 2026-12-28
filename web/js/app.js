@@ -102,6 +102,7 @@
     cutWords();
     paintSede();
     $$('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
+    d.dispatchEvent(new CustomEvent('sh:lang'));
     if (save) { try { localStorage.setItem('sh-lang', lang); } catch (e) { /* sin almacenamiento */ } }
   }
   $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'), true); moveThumbs(true); }); });
@@ -157,6 +158,8 @@
         moveThumbs(true);
         $$('[data-sede]:not([hidden]),.hero-place').forEach(function (el) { replay(el, 'swap'); });
       }
+      /* El directorio de miembros sigue a la sede elegida (js/miembros.js) */
+      d.dispatchEvent(new CustomEvent('sh:sede', { detail: sede }));
       showForm();
       try {
         var u = new URL(location.href);
@@ -266,11 +269,11 @@
     cutWords();
     var softs = $$('.sec-head .lede, .house .copy p:not(.first), .inside p');
     softs.forEach(function (p) { p.classList.add('soft'); });
-    $$('.amen-col ul, .pro-col').forEach(function (l) {
-      $$('li, .pro', l).forEach(function (el, i) { el.style.setProperty('--i', i); });
+    $$('.amen-col ul').forEach(function (l) {
+      $$('li', l).forEach(function (el, i) { el.style.setProperty('--i', i); });
     });
     root.classList.add('mov');
-    var GROUPS = '.stat, .suite, .amen-col, .step, .need, .pro-col, .member, #faq details, .dato, .map, #book';
+    var GROUPS = '.stat, .suite, .amen-col, .step, .need, .member, #faq details, .dato, .map, #book';
     var waiting = heads.concat(softs, $$(GROUPS));
     function arrive(el, n) { seen.unobserve(el); el.style.setProperty('--d', n); el.classList.add('in'); }
     var seen = new IntersectionObserver(function (es) {
