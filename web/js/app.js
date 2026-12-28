@@ -28,7 +28,7 @@
       errEmail: 'Escribe un correo electrónico válido.'
     }
   };
-  var lang = 'en', paintSede = function () {};
+  var lang = 'en', paintSede = function () {}, cutWords = function () {};
 
   /* Año */
   var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
@@ -99,6 +99,7 @@
       el._attrs.forEach(function (a) { el.setAttribute(a.name, lang === 'es' && ES[a.key] != null ? ES[a.key] : a.en); });
     });
     root.lang = lang;
+    cutWords();
     paintSede();
     $$('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
     if (save) { try { localStorage.setItem('sh-lang', lang); } catch (e) { /* sin almacenamiento */ } }
@@ -210,16 +211,28 @@
     img.addEventListener('load', fn, { once: true });
     img.addEventListener('error', fn, { once: true });
   }
+  /* Parte un texto en palabras sin perder sus etiquetas: .w es la máscara y el span de dentro, lo que se mueve */
+  function splitWords(el) {
+    var i = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 1) return walk(c);
+        if (c.nodeType !== 3) return;
+        var frag = d.createDocumentFragment();
+        c.nodeValue.split(/([ \t\r\n]+)/).forEach(function (p) {
+          if (!p) return;
+          if (/^[ \t\r\n]+$/.test(p)) { frag.appendChild(d.createTextNode(' ')); return; }
+          var out = d.createElement('span'), inn = d.createElement('span');
+          out.className = 'w'; inn.textContent = p; inn.style.setProperty('--i', i++);
+          out.appendChild(inn); frag.appendChild(out);
+        });
+        node.replaceChild(frag, c);
+      });
+    })(el);
+    el.style.setProperty('--n', i);
+  }
   if (!quiet) {
-    var words = h1.textContent.trim().split(/\s+/);
-    h1.textContent = '';
-    words.forEach(function (w, i) {
-      var out = d.createElement('span'), inn = d.createElement('span');
-      out.className = 'w'; inn.textContent = w; inn.style.setProperty('--i', i);
-      out.appendChild(inn);
-      if (i) h1.appendChild(d.createTextNode(' '));
-      h1.appendChild(out);
-    });
+    splitWords(h1);
     /* Espera a la letra de la marca, pero nunca más de 0,4 s */
     var go = function () { h1.classList.add('ready'); };
     if (d.fonts && d.fonts.load) d.fonts.load('1em "SH Leony"').then(go, go);
@@ -239,6 +252,71 @@
     }, { rootMargin: '0px 0px -12% 0px', threshold: .15 });
     curtains.forEach(function (el) { cio.observe(el); });
   } else { curtains.forEach(function (el) { el.classList.add('on'); }); }
+
+  /* Un gesto por sección: aquí solo se marca qué ha llegado a la pantalla (.in); el movimiento vive en el CSS */
+  if (!quiet && 'IntersectionObserver' in window) {
+    var heads = $$('main h2, .inside h3, .vibe'), mission = $('.house .copy .first');
+    heads.forEach(function (h) { h.classList.add('rise'); });
+    mission.classList.add('lit');
+    /* setLang reescribe los textos: los titulares que aún no se han visto se vuelven a partir */
+    cutWords = function () {
+      heads.forEach(function (h) { if (!h.classList.contains('in')) splitWords(h); });
+      splitWords(mission);
+    };
+    cutWords();
+    var softs = $$('.sec-head .lede, .house .copy p:not(.first), .inside p');
+    softs.forEach(function (p) { p.classList.add('soft'); });
+    $$('.amen-col ul, .pro-col').forEach(function (l) {
+      $$('li, .pro', l).forEach(function (el, i) { el.style.setProperty('--i', i); });
+    });
+    root.classList.add('mov');
+    var GROUPS = '.stat, .suite, .amen-col, .step, .need, .pro-col, .member, #faq details, .dato, .map, #book';
+    var waiting = heads.concat(softs, $$(GROUPS));
+    function arrive(el, n) { seen.unobserve(el); el.style.setProperty('--d', n); el.classList.add('in'); }
+    var seen = new IntersectionObserver(function (es) {
+      var turn = {};
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        /* El turno se cuenta dentro de cada grupo, no entre secciones */
+        var kind = e.target.tagName + e.target.classList[0];
+        turn[kind] = (turn[kind] || 0) + 1;
+        arrive(e.target, turn[kind] - 1);
+      });
+      /* Lo que ya quedó arriba (bajada muy rápida o salto del menú) se muestra sin esperar */
+      waiting = waiting.filter(function (el) {
+        if (el.classList.contains('in')) return false;
+        var r = el.getBoundingClientRect();
+        if (r.height && r.bottom < 0) { arrive(el, 0); return false; }
+        return true;
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: .12 });
+    waiting.forEach(function (el) { seen.observe(el); });
+
+    /* Colección de suites en pantalla ancha: con el teclado, la página avanza hasta la tarjeta enfocada */
+    var run = $('.suites-run'), pin = $('.suites-pin'), rail = $('.suites-grid');
+    run.addEventListener('focusin', function (e) {
+      var card = e.target.closest('.suite');
+      if (!card || getComputedStyle(pin).position !== 'sticky' || !e.target.matches(':focus-visible')) return;
+      var trip = run.offsetHeight - pin.offsetHeight, first = $('.suite', rail);
+      var go = Math.min(trip, Math.max(0, card.offsetLeft - first.offsetLeft));
+      window.scrollTo({ top: run.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(pin).top) + go });
+    });
+
+    /* Botones principales: con ratón, siguen un poco al cursor */
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      $$('.hero .actions .btn:not(.outline), .need .btn').forEach(function (b) {
+        var x = 0, y = 0;
+        b.classList.add('mag');
+        b.addEventListener('pointermove', function (e) {
+          var r = b.getBoundingClientRect();
+          x = (e.clientX - (r.left - x + r.width / 2)) * .22;
+          y = (e.clientY - (r.top - y + r.height / 2)) * .32;
+          b.style.translate = x.toFixed(1) + 'px ' + y.toFixed(1) + 'px';
+        });
+        b.addEventListener('pointerleave', function () { x = y = 0; b.style.translate = ''; });
+      });
+    }
+  }
 
   /* Normas en una ventana */
   var dlg = $('#policies');

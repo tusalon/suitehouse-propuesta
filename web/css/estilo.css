@@ -389,8 +389,11 @@ summary{font-size:clamp(18px,1.5vw,21px)}
 .on-dark .lede{font-family:var(--sans);font-size:clamp(18px,1vw + 12px,21px)}
 
 /* ---------- Movimiento ----------
-   Una sola entrada (la portada), dos fotos que se abren y respuestas cortas a cada toque.
-   Los textos, precios y datos no aparecen al bajar: se leen desde el primer momento. */
+   La portada entra, cada sección tiene su propio gesto al bajar y cada toque responde.
+   Los estados ocultos dependen de html.mov, que solo pone app.js: sin JavaScript se ve todo. */
+.suites-line{display:none}
+.amen .side .cut{border-radius:var(--r-pill)}
+.amen .side .cut img{border-radius:0}
 .cut{border-radius:var(--r-l);overflow:hidden;box-shadow:var(--sh-1)}
 .house .cut .photo,.team-frame .team-photo{border-radius:0;box-shadow:none;margin:0}
 .team-frame{margin-bottom:clamp(32px,5vw,56px)}
@@ -418,7 +421,7 @@ summary{font-size:clamp(18px,1.5vw,21px)}
   html.js #h-hero:not(.ready){visibility:hidden;animation:enseñar 0s 1.4s forwards}
   .w{clip-path:inset(-.14em -.2em -.24em)}
   .ready .w>span{animation:subir .95s var(--ease-out) both;animation-delay:calc(var(--i)*60ms)}
-  html.js .hero-photo:not(.on),html.js .curtain:not(.on) .cut{clip-path:inset(0 -90px 100% -90px)}
+  html.js .hero-photo:not(.on),html.mov .curtain:not(.on) .cut{clip-path:inset(0 -90px 100% -90px)}
   html.js .hero-photo:not(.on){animation:abierta 0s 3s forwards}
   .hero-photo.on,.curtain.on .cut{animation:cortina 1.15s var(--ease-in-out) both}
   .hero-photo.on img,.curtain.on .cut img{animation:asentar 1.7s var(--ease-out) both}
@@ -442,6 +445,158 @@ summary{font-size:clamp(18px,1.5vw,21px)}
     }
   }
 }
+/* ---------- Un gesto por sección ---------- */
+@media screen and (prefers-reduced-motion:no-preference){
+  /* Titulares: suben palabra por palabra, como el de la portada */
+  html.mov .rise:not(.in) .w>span{transform:translateY(125%)}
+  .rise.in .w>span{animation:subir .95s var(--ease-out) both;animation-delay:calc(var(--i)*45ms)}
+  html.mov .soft:not(.in){opacity:0;translate:0 24px}
+  .soft.in{animation:llegar .8s .14s var(--ease-out) both}
+
+  /* Las líneas finas se dibujan de izquierda a derecha */
+  html.mov :is(.stat,.step,.dato,.amen-col li,#faq details){position:relative;border-top-color:transparent}
+  html.mov :is(.stat,.step,.dato,.amen-col li,#faq details)::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--line);transform-origin:0 50%}
+  html.mov .dato::before{background:var(--line-night)}
+  html.mov :is(.stat,.step,.dato,#faq details):not(.in)::before,html.mov .amen-col:not(.in) li::before{transform:scaleX(0)}
+  :is(.stat,.step,.dato,#faq details).in::before{animation:trazar 1.1s var(--ease-in-out) both;animation-delay:calc(var(--d,0)*90ms)}
+
+  /* La Casa: las cifras asoman desde detrás de su línea */
+  html.mov .stat:not(.in)>*{opacity:0}
+  .stat.in b{animation:asomar 1s var(--ease-out) both;animation-delay:calc(.25s + var(--d,0)*90ms)}
+  .stat.in span{animation:llegar .7s var(--ease-out) both;animation-delay:calc(.45s + var(--d,0)*90ms)}
+
+  /* Suites: cada ilustración se dibuja al llegar su tarjeta */
+  html.mov .suite:not(.in) .icon{clip-path:inset(0 100% 0 0)}
+  .suite.in .icon{animation:dibujar 1.3s .1s var(--ease-in-out) both}
+
+  /* Comodidades: la lista se escribe fila por fila y la foto se abre desde abajo */
+  .amen-col.in li::before{animation:trazar .8s var(--ease-in-out) both;animation-delay:calc(var(--i)*60ms + var(--d,0)*140ms)}
+  html.mov .amen-col:not(.in) :is(h3,li>span){opacity:0}
+  .amen-col.in h3{animation:llegar .7s var(--ease-out) both;animation-delay:calc(var(--d,0)*140ms)}
+  .amen-col.in li>span{animation:de-lado .7s var(--ease-out) both;animation-delay:calc(.16s + var(--i)*60ms + var(--d,0)*140ms)}
+  html.mov .curtain.up:not(.on) .cut{clip-path:inset(100% -90px 0 -90px)}
+  .curtain.up.on .cut{animation-name:cortina-sube}
+
+  /* Pasos: la línea corre del 1 al 3 y cada número asoma cuando le llega */
+  html.mov .step:not(.in)>*{opacity:0}
+  .step.in::before{animation-duration:.75s;animation-delay:calc(var(--d,0)*.34s)}
+  html.mov .step::before{background:var(--olive)}
+  .step.in .n{animation:asomar .9s var(--ease-out) both;animation-delay:calc(.2s + var(--d,0)*.34s)}
+  .step.in h3{animation:llegar .7s var(--ease-out) both;animation-delay:calc(.34s + var(--d,0)*.34s)}
+  .step.in p{animation:llegar .7s var(--ease-out) both;animation-delay:calc(.44s + var(--d,0)*.34s)}
+  html.mov .need{position:relative;isolation:isolate;background:none}
+  html.mov .need::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--alt);clip-path:inset(0 round var(--r-l))}
+  html.mov .need:not(.in)::before{clip-path:inset(0 100% 0 0 round var(--r-l))}
+  html.mov .need:not(.in)>*{opacity:0}
+  .need.in::before{animation:desplegar 1.05s var(--ease-in-out) both}
+  .need.in>*{animation:llegar .7s .5s var(--ease-out) both}
+  .need.in>.btn{animation-delay:.62s}
+
+  /* Profesionales: el retrato se asienta y los datos salen de él */
+  html.mov .pro-col:not(.in) .pro>*{opacity:0}
+  .pro-col.in .av{animation:asentar-retrato .8s var(--ease-out) both;animation-delay:calc(var(--i)*110ms + var(--d,0)*120ms)}
+  .pro-col.in .av+div{animation:de-lado .7s var(--ease-out) both;animation-delay:calc(.12s + var(--i)*110ms + var(--d,0)*120ms)}
+  .pro-col.in .go{animation:llegar .6s var(--ease-out) both;animation-delay:calc(.26s + var(--i)*110ms + var(--d,0)*120ms)}
+
+  /* Equipo: cada cápsula se abre hacia arriba */
+  html.mov .member:not(.in) .pic{clip-path:inset(100% 0 0 0 round 999px)}
+  html.mov .member:not(.in) .pic+div{opacity:0}
+  .member.in .pic{animation:capsula .95s var(--ease-in-out) both;animation-delay:calc(var(--d,0)*80ms)}
+  .member.in .pic img{animation:asentar-foto 1.5s var(--ease-out) both;animation-delay:calc(var(--d,0)*80ms)}
+  .member.in .pic+div{animation:llegar .8s var(--ease-out) both;animation-delay:calc(.35s + var(--d,0)*80ms)}
+
+  /* Preguntas: el signo + gira al llegar */
+  html.mov #faq details:not(.in) summary{opacity:0}
+  #faq details.in summary{animation:llegar .7s var(--ease-out) both;animation-delay:calc(.1s + var(--d,0)*70ms)}
+  #faq details.in summary::after{animation:girar .9s var(--ease-out) both;animation-delay:calc(.25s + var(--d,0)*70ms)}
+
+  /* Visita: datos, mapa y formulario que sube como un cajón */
+  html.mov .dato:not(.in)>*{opacity:0}
+  .dato.in>*{animation:llegar .7s var(--ease-out) both;animation-delay:calc(.18s + var(--d,0)*90ms)}
+  html.mov .map:not(.in) iframe{clip-path:inset(0 100% 0 0)}
+  .map.in iframe{animation:dibujar 1.15s var(--ease-in-out) both}
+  html.mov #book:not(.in) #tour-form{opacity:0;translate:0 110px}
+  #book.in #tour-form{animation:cajon .95s var(--ease-drawer) both}
+
+  /* Botones principales: siguen un poco al cursor */
+  .mag{transition:translate .45s var(--ease-out),transform var(--t-ui) var(--ease-out),background-color var(--t-ui) ease,color var(--t-ui) ease,border-color var(--t-ui) ease}
+
+  /* Lo que se mueve con el dedo o la rueda: avanza y retrocede con la página */
+  @supports (animation-timeline:view()){
+    /* Especialidades: las palabras se juntan en el centro */
+    .marquee{view-timeline:--banda block}
+    .track span{animation:juntar linear both;animation-timeline:--banda;animation-range:entry 0% cover 42%;--de:14vw}
+    .track span:nth-child(odd){--de:-14vw}
+    @media(min-width:900px){.track span:nth-child(-n+4){--de:-16vw}.track span:nth-child(n+5){--de:16vw}}
+
+    /* La Casa: la misión se enciende palabra por palabra */
+    .lit{view-timeline:--mision block}
+    .lit .w{clip-path:none}
+    .lit .w>span{animation:encender linear both;animation-timeline:--mision;animation-range:cover calc(6% + var(--i)/var(--n)*22%) cover calc(15% + var(--i)/var(--n)*22%)}
+
+    /* Las dos salas oscuras se abren hasta los bordes */
+    #suites,#tour{isolation:isolate;background:none;--lado:max(calc(var(--gutter)*.7),calc((100vw - var(--max))/2*.85))}
+    #tour{background:var(--alt)}
+    #suites::before,#tour::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--night);animation:sala linear both;animation-timeline:view();animation-range:entry 0% entry min(90svh,100%)}
+
+    /* Profesionales: las columnas llegan escalonadas y se alinean */
+    @media(min-width:941px){
+      .pros-grid{view-timeline:--pros block}
+      .pro-col{animation:alinear linear both;animation-timeline:--pros;animation-range:entry 0% cover 40%}
+      .pro-col:nth-child(2){--baja:120px}
+      .pro-col:nth-child(3){--baja:200px}
+    }
+
+    /* Pie: sale de debajo de la página */
+    footer{overflow:clip}
+    footer .top{animation:pie linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+
+    /* Suites en pantalla ancha: la sección se queda fija y la colección pasa de lado */
+    @media(min-width:1021px) and (min-height:630px){
+      .suites-run{--card:clamp(350px,30vw,420px);--gap:18px;--side:max(var(--gutter),calc((100vw - var(--max))/2 + var(--gutter)));--pin-h:548px;--pin-top:calc(50svh - 236px);
+        margin-inline:calc(50% - 50vw);width:100vw;
+        height:calc(var(--card)*6 + var(--gap)*5 + var(--side)*2 - 100vw + var(--pin-h));
+        view-timeline:--suites block;view-timeline-inset:var(--pin-top) calc(100svh - var(--pin-top) - var(--pin-h))}
+      .suites-pin{position:sticky;top:var(--pin-top);height:var(--pin-h)}
+      .suites-grid{display:flex;gap:var(--gap);width:max-content;height:508px;padding-inline:var(--side);animation:viaje linear both;animation-timeline:--suites;animation-range:contain 3% contain 97%}
+      .suite{flex:0 0 var(--card)}
+      .suite .icon{width:168px;height:168px;right:0;top:0}
+      .suite.in .icon{animation:dibujar 1.3s .1s var(--ease-in-out) both,flotar linear both;animation-timeline:auto,--suites;animation-range:normal,contain 0% contain 100%}
+      .suites-line{display:block;height:1px;margin:38px var(--side) 0;background:var(--line-night)}
+      .suites-line span{display:block;height:3px;margin-top:-1px;position:relative;top:-1px;border-radius:3px;background:var(--sand);transform-origin:0 50%;animation:avance linear both;animation-timeline:--suites;animation-range:contain 0% contain 100%}
+    }
+
+    /* Suites en el teléfono: las tarjetas se apilan como una baraja */
+    @media(max-width:640px) and (min-height:600px){
+      .suites-grid{display:flex;flex-direction:column;gap:16px;view-timeline:--baraja block;view-timeline-inset:90px 0px}
+      .suite{position:sticky;top:calc(90px + var(--k)*7px);background:linear-gradient(160deg,#33342a,#25261e 60%);transform-origin:50% 0;box-shadow:0 -14px 30px -18px rgba(0,0,0,.6);
+        animation:baraja linear both;animation-timeline:--baraja;animation-range:exit-crossing calc(var(--k)*16.66%) exit-crossing calc((var(--k) + 1)*16.66%)}
+      .suite:last-child{animation:none}
+    }
+  }
+}
+.suite:nth-child(1){--k:0}.suite:nth-child(2){--k:1}.suite:nth-child(3){--k:2}.suite:nth-child(4){--k:3}.suite:nth-child(5){--k:4}.suite:nth-child(6){--k:5}
+@keyframes llegar{from{opacity:0;translate:0 24px}}
+@keyframes de-lado{from{opacity:0;translate:-22px 0}}
+@keyframes trazar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes asomar{from{translate:0 100%;clip-path:inset(-10% -10% 100% -10%)}to{translate:0 0;clip-path:inset(-10%)}}
+@keyframes dibujar{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes cortina-sube{from{clip-path:inset(100% -90px 0 -90px)}to{clip-path:inset(-90px)}}
+@keyframes desplegar{from{clip-path:inset(0 100% 0 0 round var(--r-l))}to{clip-path:inset(0 round var(--r-l))}}
+@keyframes asentar-retrato{from{opacity:0;scale:.72;rotate:-24deg}}
+@keyframes capsula{from{clip-path:inset(100% 0 0 0 round 999px)}to{clip-path:inset(0 round 999px)}}
+@keyframes asentar-foto{from{scale:1.35}to{scale:1}}
+@keyframes girar{from{opacity:0;rotate:-180deg}}
+@keyframes cajon{from{opacity:0;translate:0 110px}}
+@keyframes juntar{from{opacity:.15;translate:var(--de) 0}to{opacity:1;translate:0 0}}
+@keyframes encender{from{opacity:.16}to{opacity:1}}
+@keyframes sala{from{clip-path:inset(0 var(--lado) 0 var(--lado) round 44px 44px 0 0)}to{clip-path:inset(0 0 0 0 round 0 0 0 0)}}
+@keyframes alinear{from{translate:0 var(--baja,40px)}to{translate:0 0}}
+@keyframes pie{from{translate:0 -70px}to{translate:0 0}}
+@keyframes viaje{from{transform:translateX(0)}to{transform:translateX(calc(-100% + 100vw))}}
+@keyframes flotar{from{translate:-4px 0}to{translate:22px 0}}
+@keyframes avance{from{transform:scaleX(.06)}to{transform:scaleX(1)}}
+@keyframes baraja{from{scale:1}to{scale:.94}}
 @keyframes enseñar{to{visibility:visible}}
 @keyframes abierta{to{clip-path:inset(-90px)}}
 @keyframes subir{from{transform:translateY(125%)}}
