@@ -12,6 +12,7 @@
       desc: 'Luxury salon suites for beauty and wellness professionals in Pembroke Pines, FL. 35 suites, 6 sizes, 24/7 access, all utilities included. Book a tour today.',
       okTitle: 'Thank you, {name}!',
       okText: 'We received your request for {what} in {loc}. A leasing agent will contact you shortly to schedule your {meet}.',
+      descDoral: 'Luxury salon suites for beauty and wellness professionals in Doral, FL. Book a tour today.',
       any: 'a suite', one: 'the {s} suite', tour: 'in-person tour', call: 'phone call',
       errReq: 'Please fill in your name, phone and email.',
       errEmail: 'Please enter a valid email address.'
@@ -21,12 +22,13 @@
       desc: 'Suites de lujo para profesionales de la belleza y el bienestar en Pembroke Pines, FL. 35 suites, 6 tamaños, acceso 24/7 y servicios incluidos. Agenda tu visita.',
       okTitle: '¡Gracias, {name}!',
       okText: 'Recibimos tu solicitud de {what} en {loc}. Un agente de leasing te contactará pronto para agendar tu {meet}.',
+      descDoral: 'Suites de lujo para profesionales de la belleza y el bienestar en Doral, FL. Agenda tu visita.',
       any: 'una suite', one: 'la suite {s}', tour: 'visita en persona', call: 'llamada',
       errReq: 'Completa tu nombre, teléfono y correo.',
       errEmail: 'Escribe un correo electrónico válido.'
     }
   };
-  var lang = 'en';
+  var lang = 'en', paintSede = function () {};
 
   /* Año */
   var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
@@ -103,8 +105,7 @@
       el._attrs.forEach(function (a) { el.setAttribute(a.name, lang === 'es' && ES[a.key] != null ? ES[a.key] : a.en); });
     });
     root.lang = lang;
-    d.title = TXT[lang].title;
-    if (metaDesc) metaDesc.setAttribute('content', TXT[lang].desc);
+    paintSede();
     $$('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
     if (save) { try { localStorage.setItem('sh-lang', lang); } catch (e) { /* sin almacenamiento */ } }
   }
@@ -118,6 +119,47 @@
   $$('[data-suite]').forEach(function (a) {
     a.addEventListener('click', function () { form.suite.value = a.getAttribute('data-suite'); showForm(); });
   });
+
+  /* Sedes: las dos pestañas de arriba. ?loc=doral abre Doral directamente (ficha de Google, anuncios) */
+  var SEDES = {
+    'Pembroke Pines': { slug: 'pines', map: '10350+Pines+Blvd+Suite+D106A,+Pembroke+Pines,+FL+33026' },
+    'Doral': { slug: 'doral', map: '7901+NW+36th+St+Suite+102,+Doral,+FL+33166' }
+  };
+  var sede = 'Pembroke Pines', tabs = $$('.sedes a'), map = $('.map iframe');
+  paintSede = function () {
+    $$('.js-sede').forEach(function (el) { el.textContent = sede; });
+    d.title = TXT[lang].title.replace('Pembroke Pines', sede);
+    if (metaDesc) metaDesc.setAttribute('content', sede === 'Doral' ? TXT[lang].descDoral : TXT[lang].desc);
+  };
+  function setSede(name) {
+    sede = SEDES.hasOwnProperty(name) ? name : 'Pembroke Pines';
+    tabs.forEach(function (a) {
+      if (a.getAttribute('data-loc') === sede) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    $$('[data-sede]').forEach(function (el) { el.hidden = el.getAttribute('data-sede') !== sede; });
+    var src = 'https://www.google.com/maps?q=' + SEDES[sede].map + '&output=embed';
+    if (map.getAttribute('src') !== src) map.setAttribute('src', src);
+    form.loc.value = sede;
+    paintSede();
+  }
+  tabs.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      setSede(a.getAttribute('data-loc'));
+      showForm();
+      try {
+        var u = new URL(location.href);
+        u.searchParams.set('loc', SEDES[sede].slug);
+        history.replaceState(null, '', u);
+      } catch (e2) { /* sin historial */ }
+    });
+  });
+  form.loc.addEventListener('change', function () { setSede(form.loc.value); });
+  var slug = null;
+  try { slug = new URLSearchParams(location.search).get('loc'); } catch (e) { /* nada */ }
+  setSede(slug === 'doral' ? 'Doral' : 'Pembroke Pines');
 
   /* Formulario (demostración: valida y confirma, no envía nada) */
   function showForm() { ok.hidden = true; form.hidden = false; }
@@ -145,7 +187,7 @@
     var box = ok.closest('.rv'); if (box) box.classList.add('on');
     ok.focus();
   });
-  $('#ok-back').addEventListener('click', function () { form.reset(); showForm(); form.first.focus(); });
+  $('#ok-back').addEventListener('click', function () { form.reset(); form.loc.value = sede; showForm(); form.first.focus(); });
 
   /* Normas en una ventana */
   var dlg = $('#policies');

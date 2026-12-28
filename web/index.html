@@ -95,7 +95,12 @@
 <body id="top">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
-<div class="proposal" role="note"><span data-i18n="prop"><b>Design proposal by LR Agency</b> for Suite House &amp; Co · preview, not the live website</span></div>
+<div class="proposal" role="note"><span data-i18n="prop"><b>Design proposal by LR Agency</b> for Suite House &amp; Co. Preview, not the live website</span></div>
+
+<nav class="sedes" aria-label="Locations" data-i18n-attrs="aria-label:alt.sedes">
+  <a href="?loc=pines" data-loc="Pembroke Pines" aria-current="true">Pembroke Pines</a>
+  <a href="?loc=doral" data-loc="Doral">Doral</a>
+</nav>
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
@@ -120,26 +125,24 @@
 
 <section class="hero" aria-labelledby="h-hero">
   <div class="wrap">
-    <div>
-      <p class="eyebrow fade" data-i18n="hero.eyebrow">Beauty &amp; wellness suites · Pembroke Pines &amp; Doral, FL</p>
-      <h1 id="h-hero" data-i18n="hero.h1"><span class="ln"><span>Redefine beauty</span></span><span class="ln"><span>in a suite</span></span><span class="ln"><span>of <em>your own.</em></span></span></h1>
-      <p class="lede fade" data-i18n="hero.lede">We understand the unique challenges faced by beauty professionals when starting their own ventures. That's why we have created a supportive, empowering space with the most luxurious environment where you can thrive.</p>
-      <div class="actions fade f2">
-        <a class="btn" href="#book"><span data-i18n="cta.tour">Book a tour</span> <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn outline" href="#suites" data-i18n="cta.suites">See our suites</a>
+    <h1 id="h-hero" data-i18n="hero.h1">Redefine beauty in a suite of your own.</h1>
+    <figure class="hero-photo"><img src="https://static.wixstatic.com/media/a74a7c_481641399e204b5db640cb853b6ad225~mv2.jpg/v1/fill/w_1600,h_987,al_c,q_80,enc_auto/suite-house-salon-suite-render.jpg" srcset="https://static.wixstatic.com/media/a74a7c_481641399e204b5db640cb853b6ad225~mv2.jpg/v1/fill/w_800,h_494,al_c,q_80,enc_auto/suite-house-salon-suite-render.jpg 800w, https://static.wixstatic.com/media/a74a7c_481641399e204b5db640cb853b6ad225~mv2.jpg/v1/fill/w_1600,h_987,al_c,q_80,enc_auto/suite-house-salon-suite-render.jpg 1600w" sizes="(max-width: 1200px) 100vw, 1150px" alt="Render of a Suite House salon suite with sink, cabinets and a styling chair" data-i18n-attrs="alt:alt.render" width="1600" height="987" fetchpriority="high"></figure>
+    <div class="hero-foot">
+      <div>
+        <p class="hero-place" data-i18n="hero.eyebrow">Beauty &amp; wellness suites in <span class="js-sede">Pembroke Pines</span>, FL</p>
+        <p class="lede" data-i18n="hero.lede">We understand the unique challenges faced by beauty professionals when starting their own ventures. That's why we have created a supportive, empowering space with the most luxurious environment where you can thrive.</p>
       </div>
-      <ul class="perks fade f3">
-        <li data-i18n="perk.1">All utilities included</li>
-        <li data-i18n="perk.2">Receptionist on site</li>
-        <li data-i18n="perk.3">Flexible lease options</li>
-      </ul>
-    </div>
-    <div class="collage">
-      <div class="capsule"><img src="https://static.wixstatic.com/media/a74a7c_5ab629b395154fc0827f8e69d5bd1289~mv2.jpg/v1/fill/w_900,h_1350,al_c,q_82,enc_auto/suite-house-lounge.jpg" alt="The Suite House lounge, with an olive tree, curved seating and arched niches" data-i18n-attrs="alt:alt.lounge" width="900" height="1350" fetchpriority="high"></div>
-      <div class="disc"><img src="https://static.wixstatic.com/media/a74a7c_6e83d5c07100424dafa31f1a16f0d285~mv2.jpg/v1/fill/w_560,h_840,al_c,q_82,enc_auto/suite-house-reception.jpg" alt="The reception desk at Suite House" data-i18n-attrs="alt:alt.reception" width="560" height="840"></div>
-      <div class="seal" aria-hidden="true">
-        <svg viewBox="0 0 120 120"><defs><path id="ring" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#ring" textLength="290">Suite House &amp; Co · Redefine Beauty ·</textPath></text></svg>
-        <b>SH</b>
+      <div>
+        <div class="actions">
+          <a class="btn" href="#book"><span data-i18n="cta.tour">Book a tour</span></a>
+          <a class="btn outline" href="#suites" data-i18n="cta.suites">See our suites</a>
+        </div>
+        <ul class="perks">
+          <li data-i18n="perk.1">All utilities included</li>
+          <li data-i18n="perk.2">Receptionist on site</li>
+          <li data-i18n="perk.3">Flexible lease options</li>
+        </ul>
+        <p class="demo-note" data-sede="Doral" data-i18n="doral.note" hidden>Preview: photos and suite details shown are from Pembroke Pines. Doral's still to be confirmed.</p>
       </div>
     </div>
   </div>
@@ -159,7 +162,6 @@
         <img class="photo" src="https://static.wixstatic.com/media/a74a7c_d3830dae8840451ea348ae57a6333c12~mv2.jpg/v1/fill/w_960,h_1077,al_c,q_82,enc_auto/suite-house-waiting-lounge.jpg" alt="Professionals and clients in the Suite House waiting lounge" data-i18n-attrs="alt:alt.house" width="960" height="1077" loading="lazy">
       </div>
       <div class="copy">
-        <p class="eyebrow rv" data-i18n="house.eyebrow">01 — The House</p>
         <h2 id="h-house" class="rv d1" data-i18n="house.h2">A sanctuary of elegance, creativity and <em>empowerment.</em></h2>
         <p class="first rv d2" data-i18n="house.p1">Our mission is to provide a sanctuary of elegance, creativity, and empowerment, where beauty professionals and their clients come together to create unforgettable experiences.</p>
         <p class="rv d2" data-i18n="house.p2">We are committed to redefining the salon industry by offering the most beautiful and luxurious salon suites, designed to inspire and elevate the artistry of beauty professionals while offering clients an unparalleled sense of comfort and indulgence.</p>
@@ -167,8 +169,8 @@
       </div>
     </div>
     <ul class="stats">
-      <li class="stat rv"><b data-count="35">35</b><span data-i18n="stat.1">Suites</span></li>
-      <li class="stat rv d1"><b data-count="6">6</b><span data-i18n="stat.2">Suite types</span></li>
+      <li class="stat rv"><b>35</b><span data-i18n="stat.1">Suites</span></li>
+      <li class="stat rv d1"><b>6</b><span data-i18n="stat.2">Suite types</span></li>
       <li class="stat rv d2"><b>6 &amp; 12</b><span data-i18n="stat.3">Month leases</span></li>
       <li class="stat rv d3"><b>24/7</b><span data-i18n="stat.4">Tenant access</span></li>
     </ul>
@@ -178,68 +180,60 @@
 <section id="suites" class="on-dark" aria-labelledby="h-suites">
   <div class="wrap">
     <header class="sec-head">
-      <p class="eyebrow rv" data-i18n="suites.eyebrow">02 — The Suites</p>
       <h2 id="h-suites" class="rv d1" data-i18n="suites.h2">Six suites. <em>Six destinations.</em></h2>
       <p class="lede rv d2" data-i18n="suites.lede">When selecting a salon suite size, consider factors such as the types of services you offer, the equipment you need, your client preferences, and your business growth plans.</p>
     </header>
     <div class="suites-grid">
       <article class="suite rv">
         <img class="icon" src="https://static.wixstatic.com/media/c071ed_f1ad21e45786480fa4879e18d5b28a85~mv2.png/v1/fill/w_320,h_320,al_c,q_85,enc_auto/tokyo-suite.png" alt="" width="320" height="320" loading="lazy">
-        <span class="num">01</span>
         <h3>Tokyo <small>Suite</small></h3>
         <span class="size" data-i18n="size.s">Small</span>
         <ul><li data-i18n="f.base">One base cabinet with sink</li><li data-i18n="f.upper">One upper cabinet</li><li data-i18n="f.water">2 water connections</li></ul>
-        <p class="rate" data-i18n="suite.rate">Weekly rate · on request</p>
-        <a class="btn outline small" href="#book" data-suite="Tokyo"><span data-i18n="suite.cta">Request this suite</span> <span class="arr" aria-hidden="true">→</span><span class="sr"> Tokyo</span></a>
+        <p class="rate" data-i18n="suite.rate">Weekly rate on request</p>
+        <a class="btn outline small" href="#book" data-suite="Tokyo"><span data-i18n="suite.cta">Request this suite</span><span class="sr"> Tokyo</span></a>
       </article>
       <article class="suite rv d1">
         <img class="icon" src="https://static.wixstatic.com/media/c071ed_2e7dbc36e0cb4bebadab356fb3bd0adb~mv2.png/v1/fill/w_320,h_320,al_c,q_85,enc_auto/new-york-suite.png" alt="" width="320" height="320" loading="lazy">
-        <span class="num">02</span>
         <h3>New York <small>Suite</small></h3>
         <span class="size" data-i18n="size.s">Small</span>
         <ul><li data-i18n="f.base">One base cabinet with sink</li><li data-i18n="f.upper">One upper cabinet</li><li data-i18n="f.water">2 water connections</li></ul>
-        <p class="rate" data-i18n="suite.rate">Weekly rate · on request</p>
-        <a class="btn outline small" href="#book" data-suite="New York"><span data-i18n="suite.cta">Request this suite</span> <span class="arr" aria-hidden="true">→</span><span class="sr"> New York</span></a>
+        <p class="rate" data-i18n="suite.rate">Weekly rate on request</p>
+        <a class="btn outline small" href="#book" data-suite="New York"><span data-i18n="suite.cta">Request this suite</span><span class="sr"> New York</span></a>
       </article>
       <article class="suite rv d2">
         <img class="icon" src="https://static.wixstatic.com/media/c071ed_f79ae015a314477c8db866b1c593a350~mv2.png/v1/fill/w_320,h_320,al_c,q_85,enc_auto/miami-suite.png" alt="" width="320" height="320" loading="lazy">
-        <span class="num">03</span>
         <h3>Miami <small>Suite</small></h3>
         <span class="size" data-i18n="size.m">Medium</span>
         <ul><li data-i18n="f.base">One base cabinet with sink</li><li data-i18n="f.upper">One upper cabinet</li><li data-i18n="f.water">2 water connections</li></ul>
-        <p class="rate" data-i18n="suite.rate">Weekly rate · on request</p>
-        <a class="btn outline small" href="#book" data-suite="Miami"><span data-i18n="suite.cta">Request this suite</span> <span class="arr" aria-hidden="true">→</span><span class="sr"> Miami</span></a>
+        <p class="rate" data-i18n="suite.rate">Weekly rate on request</p>
+        <a class="btn outline small" href="#book" data-suite="Miami"><span data-i18n="suite.cta">Request this suite</span><span class="sr"> Miami</span></a>
       </article>
       <article class="suite rv">
         <img class="icon" src="https://static.wixstatic.com/media/c071ed_207d15d3cdf14881b2cde3be076371a4~mv2.png/v1/fill/w_320,h_320,al_c,q_85,enc_auto/bali-suite.png" alt="" width="320" height="320" loading="lazy">
-        <span class="num">04</span>
         <h3>Bali <small>Suite</small></h3>
         <span class="size" data-i18n="size.l">Large</span>
         <ul><li data-i18n="f.base">One base cabinet with sink</li><li data-i18n="f.upper">One upper cabinet</li><li data-i18n="f.tall">One tall storage cabinet</li><li data-i18n="f.water">2 water connections</li></ul>
-        <p class="rate" data-i18n="suite.rate">Weekly rate · on request</p>
-        <a class="btn outline small" href="#book" data-suite="Bali"><span data-i18n="suite.cta">Request this suite</span> <span class="arr" aria-hidden="true">→</span><span class="sr"> Bali</span></a>
+        <p class="rate" data-i18n="suite.rate">Weekly rate on request</p>
+        <a class="btn outline small" href="#book" data-suite="Bali"><span data-i18n="suite.cta">Request this suite</span><span class="sr"> Bali</span></a>
       </article>
       <article class="suite rv d1">
         <img class="icon" src="https://static.wixstatic.com/media/c071ed_65c99b3a0b0c4845951bf23cc86a3628~mv2.png/v1/fill/w_320,h_320,al_c,q_85,enc_auto/milan-suite.png" alt="" width="320" height="320" loading="lazy">
-        <span class="num">05</span>
         <h3>Milan <small>Suite</small></h3>
         <span class="size" data-i18n="size.l">Large</span>
         <ul><li data-i18n="f.base">One base cabinet with sink</li><li data-i18n="f.upper">One upper cabinet</li><li data-i18n="f.tall">One tall storage cabinet</li><li data-i18n="f.water">2 water connections</li></ul>
-        <p class="rate" data-i18n="suite.rate">Weekly rate · on request</p>
-        <a class="btn outline small" href="#book" data-suite="Milan"><span data-i18n="suite.cta">Request this suite</span> <span class="arr" aria-hidden="true">→</span><span class="sr"> Milan</span></a>
+        <p class="rate" data-i18n="suite.rate">Weekly rate on request</p>
+        <a class="btn outline small" href="#book" data-suite="Milan"><span data-i18n="suite.cta">Request this suite</span><span class="sr"> Milan</span></a>
       </article>
       <article class="suite rv d2">
         <img class="icon" src="https://static.wixstatic.com/media/c071ed_72ea5e8978334215bc943a0a4c3e82af~mv2.png/v1/fill/w_320,h_320,al_c,q_85,enc_auto/rio-suite.png" alt="" width="320" height="320" loading="lazy">
-        <span class="num">06</span>
         <h3>Rio <small>Suite</small></h3>
         <span class="size" data-i18n="size.xl">X-Large</span>
         <ul><li data-i18n="f.base">One base cabinet with sink</li><li data-i18n="f.upper">One upper cabinet</li><li data-i18n="f.tall">One tall storage cabinet</li><li data-i18n="f.water">2 water connections</li></ul>
-        <p class="rate" data-i18n="suite.rate">Weekly rate · on request</p>
-        <a class="btn outline small" href="#book" data-suite="Rio"><span data-i18n="suite.cta">Request this suite</span> <span class="arr" aria-hidden="true">→</span><span class="sr"> Rio</span></a>
+        <p class="rate" data-i18n="suite.rate">Weekly rate on request</p>
+        <a class="btn outline small" href="#book" data-suite="Rio"><span data-i18n="suite.cta">Request this suite</span><span class="sr"> Rio</span></a>
       </article>
     </div>
     <div class="inside">
-      <img class="rv" src="https://static.wixstatic.com/media/a74a7c_481641399e204b5db640cb853b6ad225~mv2.jpg/v1/fill/w_1600,h_987,al_c,q_82,enc_auto/suite-house-salon-suite-render.jpg" alt="Render of a Suite House salon suite with sink, cabinets and a styling chair" data-i18n-attrs="alt:alt.render" width="1600" height="987" loading="lazy">
       <div class="copy rv d1">
         <h3 data-i18n="inside.h3">Every suite comes <em>ready to work.</em></h3>
         <p data-i18n="inside.p1">All of our suites come furnished with a built-in sink with storage and 2 water connections. Depending on your professional needs, we may add a state-of-the-art shampoo bowl chair, styling chair and manicure table.</p>
@@ -252,7 +246,6 @@
 <section id="amenities" class="alt" aria-labelledby="h-amen">
   <div class="wrap">
     <header class="sec-head">
-      <p class="eyebrow rv" data-i18n="amen.eyebrow">03 — Amenities</p>
       <h2 id="h-amen" class="rv d1" data-i18n="amen.h2">Innovative facilities, <em>endless inspiration.</em></h2>
     </header>
     <div class="amen">
@@ -260,29 +253,29 @@
         <div class="amen-col wide rv">
           <h3 data-i18n="amen.c1">Facilities</h3>
           <ul>
-            <li><i>01</i><span data-i18n="a.1">Receptionist</span></li>
-            <li><i>02</i><span data-i18n="a.2">24/7 access</span></li>
-            <li><i>03</i><span data-i18n="a.3">Surveillance cameras</span></li>
-            <li><i>04</i><span data-i18n="a.4">WiFi</span></li>
-            <li><i>05</i><span data-i18n="a.5">Break room</span></li>
-            <li><i>06</i><span data-i18n="a.6">Washer / dryer</span></li>
-            <li><i>07</i><span data-i18n="a.7">Built-in vacuum systems</span></li>
+            <li><span data-i18n="a.1">Receptionist</span></li>
+            <li><span data-i18n="a.2">24/7 access</span></li>
+            <li><span data-i18n="a.3">Surveillance cameras</span></li>
+            <li><span data-i18n="a.4">WiFi</span></li>
+            <li><span data-i18n="a.5">Break room</span></li>
+            <li><span data-i18n="a.6">Washer / dryer</span></li>
+            <li><span data-i18n="a.7">Built-in vacuum systems</span></li>
           </ul>
         </div>
         <div class="amen-col rv d1">
           <h3 data-i18n="amen.c2">More spaces</h3>
           <ul>
-            <li><i>08</i><span data-i18n="a.8">Beverage lounge</span></li>
-            <li><i>09</i><span data-i18n="a.9">Waiting lounge</span></li>
-            <li><i>10</i><span data-i18n="a.10">Laundry valet</span></li>
+            <li><span data-i18n="a.8">Beverage lounge</span></li>
+            <li><span data-i18n="a.9">Waiting lounge</span></li>
+            <li><span data-i18n="a.10">Laundry valet</span></li>
           </ul>
         </div>
         <div class="amen-col rv d2">
           <h3 data-i18n="amen.c3">Extras</h3>
           <ul>
-            <li><i>11</i><span data-i18n="a.11">Optional marketing and design assistance</span></li>
-            <li><i>12</i><span data-i18n="a.12">Flexible lease options</span></li>
-            <li><i>13</i><span data-i18n="a.13">All utilities included</span></li>
+            <li><span data-i18n="a.11">Optional marketing and design assistance</span></li>
+            <li><span data-i18n="a.12">Flexible lease options</span></li>
+            <li><span data-i18n="a.13">All utilities included</span></li>
           </ul>
         </div>
       </div>
@@ -297,7 +290,6 @@
 <section id="how" aria-labelledby="h-how">
   <div class="wrap">
     <header class="sec-head">
-      <p class="eyebrow rv" data-i18n="how.eyebrow">04 — How it works</p>
       <h2 id="h-how" class="rv d1" data-i18n="how.h2">From first tour to <em>your own keys.</em></h2>
     </header>
     <ol class="steps">
@@ -307,7 +299,7 @@
     </ol>
     <div class="need rv">
       <p data-i18n="how.need"><b>What you need:</b> a professional license and liability insurance for your business. Don't have insurance yet? We can recommend a company that works with us.</p>
-      <a class="btn" href="#book"><span data-i18n="cta.tour">Book a tour</span> <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn" href="#book"><span data-i18n="cta.tour">Book a tour</span></a>
     </div>
   </div>
 </section>
@@ -315,25 +307,24 @@
 <section id="members" class="alt" aria-labelledby="h-pros">
   <div class="wrap">
     <header class="sec-head">
-      <p class="eyebrow rv" data-i18n="pros.eyebrow">05 — Our members</p>
       <h2 id="h-pros" class="rv d1" data-i18n="pros.h2">Find your pro <em>inside the House.</em></h2>
       <p class="lede rv d2" data-i18n="pros.lede">Get inspired and find great professionals in the world of beauty.</p>
     </header>
     <div class="pros-grid">
       <div class="pro-col rv">
         <h3 data-i18n="pros.c1">Manicure</h3>
-        <div class="pro"><span class="av" aria-hidden="true">SH</span><div><b data-i18n="pros.name">Professional name</b><span data-i18n="pros.sub">Services · Instagram</span></div><span class="go" data-i18n="pros.book">Book</span></div>
-        <div class="pro"><span class="av" aria-hidden="true">SH</span><div><b data-i18n="pros.name">Professional name</b><span data-i18n="pros.sub">Services · Instagram</span></div><span class="go" data-i18n="pros.book">Book</span></div>
+        <div class="pro"><span class="av" aria-hidden="true">SH</span><div><b data-i18n="pros.name">Professional name</b><span data-i18n="pros.sub">Services and Instagram</span></div><span class="go" data-i18n="pros.book">Book</span></div>
+        <div class="pro"><span class="av" aria-hidden="true">SH</span><div><b data-i18n="pros.name">Professional name</b><span data-i18n="pros.sub">Services and Instagram</span></div><span class="go" data-i18n="pros.book">Book</span></div>
       </div>
       <div class="pro-col rv d1">
         <h3 data-i18n="pros.c2">Make-up</h3>
-        <div class="pro"><span class="av" aria-hidden="true">SH</span><div><b data-i18n="pros.name">Professional name</b><span data-i18n="pros.sub">Services · Instagram</span></div><span class="go" data-i18n="pros.book">Book</span></div>
-        <div class="pro"><span class="av" aria-hidden="true">SH</span><div><b data-i18n="pros.name">Professional name</b><span data-i18n="pros.sub">Services · Instagram</span></div><span class="go" data-i18n="pros.book">Book</span></div>
+        <div class="pro"><span class="av" aria-hidden="true">SH</span><div><b data-i18n="pros.name">Professional name</b><span data-i18n="pros.sub">Services and Instagram</span></div><span class="go" data-i18n="pros.book">Book</span></div>
+        <div class="pro"><span class="av" aria-hidden="true">SH</span><div><b data-i18n="pros.name">Professional name</b><span data-i18n="pros.sub">Services and Instagram</span></div><span class="go" data-i18n="pros.book">Book</span></div>
       </div>
       <div class="pro-col rv d2">
         <h3 data-i18n="pros.c3">Hair salon</h3>
-        <div class="pro"><span class="av" aria-hidden="true">SH</span><div><b data-i18n="pros.name">Professional name</b><span data-i18n="pros.sub">Services · Instagram</span></div><span class="go" data-i18n="pros.book">Book</span></div>
-        <div class="pro"><span class="av" aria-hidden="true">SH</span><div><b data-i18n="pros.name">Professional name</b><span data-i18n="pros.sub">Services · Instagram</span></div><span class="go" data-i18n="pros.book">Book</span></div>
+        <div class="pro"><span class="av" aria-hidden="true">SH</span><div><b data-i18n="pros.name">Professional name</b><span data-i18n="pros.sub">Services and Instagram</span></div><span class="go" data-i18n="pros.book">Book</span></div>
+        <div class="pro"><span class="av" aria-hidden="true">SH</span><div><b data-i18n="pros.name">Professional name</b><span data-i18n="pros.sub">Services and Instagram</span></div><span class="go" data-i18n="pros.book">Book</span></div>
       </div>
     </div>
     <p class="demo-note rv" data-i18n="pros.note">Layout preview: each member gets a profile with photo, services and a booking link.</p>
@@ -343,7 +334,6 @@
 <section id="team" aria-labelledby="h-team">
   <div class="wrap">
     <header class="sec-head">
-      <p class="eyebrow rv" data-i18n="team.eyebrow">06 — Our team</p>
       <h2 id="h-team" class="rv d1" data-i18n="team.h2">The people <em>behind the House.</em></h2>
       <p class="lede rv d2" data-i18n="team.lede">Get inspired and find great professionals in the world of beauty, fashion and entrepreneurship!</p>
     </header>
@@ -365,7 +355,6 @@
 <section id="faq" class="alt" aria-labelledby="h-faq">
   <div class="wrap faq-wrap">
     <header class="sec-head">
-      <p class="eyebrow rv" data-i18n="faq.eyebrow">07 — Q&amp;A</p>
       <h2 id="h-faq" class="rv d1" data-i18n="faq.h2">The answers <em>you need.</em></h2>
       <p class="lede rv d2" data-i18n="faq.lede">Still have a question? Call us at (954) 820-8775 and we'll be happy to help.</p>
     </header>
@@ -392,14 +381,13 @@
 <section id="tour" class="on-dark" aria-labelledby="h-tour">
   <div class="wrap tour">
     <div>
-      <p class="eyebrow rv" data-i18n="tour.eyebrow">08 — Visit us</p>
       <h2 id="h-tour" class="rv d1" data-i18n="tour.h2">Come see your <em>future suite.</em></h2>
       <div class="datos rv d2">
-        <div class="dato"><b data-i18n="d.loc">Pembroke Pines</b><span>10350 Pines Blvd, Suite D106A</span><small>Pembroke Pines, FL 33026 · <a class="under" href="https://www.google.com/maps/search/?api=1&amp;query=Suite+House+%26+Co%2C+10350+Pines+Blvd+Suite+D106A%2C+Pembroke+Pines%2C+FL+33026" target="_blank" rel="noopener" data-i18n="d.dir">Get directions</a></small></div>
-        <div class="dato"><b data-i18n="d.loc2">Doral</b><span>7901 NW 36th St, Suite 102</span><small>Doral, FL 33166 · <a class="under" href="https://www.google.com/maps/search/?api=1&amp;query=Suite+House+%26+Co%2C+7901+NW+36th+St+Suite+102%2C+Doral%2C+FL+33166" target="_blank" rel="noopener" data-i18n="d.dir">Get directions</a></small></div>
+        <div class="dato" data-sede="Pembroke Pines"><b data-i18n="d.loc">Pembroke Pines</b><span>10350 Pines Blvd, Suite D106A</span><small>Pembroke Pines, FL 33026<br><a class="under" href="https://www.google.com/maps/search/?api=1&amp;query=Suite+House+%26+Co%2C+10350+Pines+Blvd+Suite+D106A%2C+Pembroke+Pines%2C+FL+33026" target="_blank" rel="noopener" data-i18n="d.dir">Get directions</a></small></div>
+        <div class="dato" data-sede="Doral"><b data-i18n="d.loc2">Doral</b><span>7901 NW 36th St, Suite 102</span><small>Doral, FL 33166<br><a class="under" href="https://www.google.com/maps/search/?api=1&amp;query=Suite+House+%26+Co%2C+7901+NW+36th+St+Suite+102%2C+Doral%2C+FL+33166" target="_blank" rel="noopener" data-i18n="d.dir">Get directions</a></small></div>
         <div class="dato"><b data-i18n="d.phone">Phone</b><a href="tel:+19548208775">(954) 820-8775</a></div>
         <div class="dato"><b data-i18n="d.email">Email</b><a href="mailto:info@suitehouseandco.com">info@suitehouseandco.com</a></div>
-        <div class="dato"><b data-i18n="d.hours">Hours of operation</b><span data-i18n="d.hours1">Monday – Saturday · 9am – 7pm</span><small data-i18n="d.hours2">Sunday: appointment only. Tenants have 24/7 access.</small></div>
+        <div class="dato"><b data-i18n="d.hours">Hours of operation</b><span data-i18n="d.hours1">Monday to Saturday, 9am to 7pm</span><small data-i18n="d.hours2">Sunday: appointment only. Tenants have 24/7 access.</small></div>
         <div class="dato"><b>Instagram</b><a href="https://www.instagram.com/suitehouseandco/" target="_blank" rel="noopener">@suitehouseandco</a></div>
       </div>
       <div class="map rv"><iframe title="Suite House &amp; Co on the map" data-i18n-attrs="title:alt.map" loading="lazy" referrerpolicy="no-referrer" src="https://www.google.com/maps?q=10350+Pines+Blvd+Suite+D106A,+Pembroke+Pines,+FL+33026&amp;output=embed"></iframe></div>
@@ -421,12 +409,12 @@
         <div class="field"><label for="f-suite" data-i18n="form.suite">Select the suite</label>
           <select id="f-suite" name="suite">
             <option value="" data-i18n="form.unsure">I'm not sure yet</option>
-            <option value="Tokyo" data-i18n="opt.tokyo">Tokyo · Small</option>
-            <option value="New York" data-i18n="opt.ny">New York · Small</option>
-            <option value="Miami" data-i18n="opt.miami">Miami · Medium</option>
-            <option value="Bali" data-i18n="opt.bali">Bali · Large</option>
-            <option value="Milan" data-i18n="opt.milan">Milan · Large</option>
-            <option value="Rio" data-i18n="opt.rio">Rio · X-Large</option>
+            <option value="Tokyo" data-i18n="opt.tokyo">Tokyo (Small)</option>
+            <option value="New York" data-i18n="opt.ny">New York (Small)</option>
+            <option value="Miami" data-i18n="opt.miami">Miami (Medium)</option>
+            <option value="Bali" data-i18n="opt.bali">Bali (Large)</option>
+            <option value="Milan" data-i18n="opt.milan">Milan (Large)</option>
+            <option value="Rio" data-i18n="opt.rio">Rio (X-Large)</option>
           </select></div>
         <fieldset class="field"><legend data-i18n="form.meet">How would you like to meet?</legend>
           <div class="choices">
@@ -435,15 +423,15 @@
           </div></fieldset>
         <div class="field"><label for="f-msg" data-i18n="form.msg">Tell us about your services (optional)</label><textarea id="f-msg" name="msg"></textarea></div>
         <p class="err" id="f-err" role="alert" hidden></p>
-        <button class="btn" type="submit"><span data-i18n="form.send">Request my tour</span> <span class="arr" aria-hidden="true">→</span></button>
+        <button class="btn" type="submit"><span data-i18n="form.send">Request my tour</span></button>
         <p class="fine" data-i18n="form.fine">We only use your details to reply to this request.</p>
-        <p class="fine cal"><span data-i18n="form.cal">Prefer to pick your time now? Book on Calendly:</span> <span class="cal-links"><a href="https://calendly.com/suitehouse/tour-suite-house-pines" target="_blank" rel="noopener">Pembroke Pines</a> · <a href="https://calendly.com/suitehouse/tour-suite-house-doral" target="_blank" rel="noopener">Doral</a></span></p>
+        <p class="fine cal"><span data-i18n="form.cal">Prefer to pick your time now? Book on Calendly:</span> <span class="cal-links"><a href="https://calendly.com/suitehouse/tour-suite-house-pines" target="_blank" rel="noopener">Pembroke Pines</a> &nbsp; <a href="https://calendly.com/suitehouse/tour-suite-house-doral" target="_blank" rel="noopener">Doral</a></span></p>
       </form>
       <div class="form form-ok" id="tour-ok" role="status" tabindex="-1" hidden>
         <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
         <h3 id="ok-title"></h3>
         <p id="ok-text"></p>
-        <a class="btn cal-btn" id="ok-cal" href="https://calendly.com/suitehouse/tour-suite-house-pines" target="_blank" rel="noopener"><span data-i18n="form.calbtn">Choose day and time</span> <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn cal-btn" id="ok-cal" href="https://calendly.com/suitehouse/tour-suite-house-pines" target="_blank" rel="noopener"><span data-i18n="form.calbtn">Choose day and time</span></a>
         <p class="fine" id="ok-cal-note" data-i18n="form.calnote">Opens Suite House's current Calendly calendar in a new tab.</p>
         <p class="demo" data-i18n="form.demo">Preview only: nothing was sent. On the live website, this request reaches the leasing team by email and is saved to a list of leads.</p>
         <button class="btn outline small" type="button" id="ok-back" data-i18n="form.back">Send another request</button>

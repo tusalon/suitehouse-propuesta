@@ -105,42 +105,12 @@ h1 em,h2 em{font-style:italic;font-weight:400;color:var(--olive)}
 
 /* Portada */
 .hero{padding-block:clamp(36px,6vw,80px) clamp(56px,8vw,104px)}
-.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(32px,6vw,88px);align-items:center}
-.hero h1{font-size:var(--fs-hero);line-height:.98;max-width:11ch;margin-block:22px 26px}
-.hero .ln{display:block;overflow:hidden;padding-bottom:.08em}
-.hero .ln>span{display:block}
-html.js .hero .ln>span{animation:lineUp 1.05s var(--ease-out) both}
-html.js .hero .ln:nth-child(2)>span{animation-delay:.1s}
-html.js .hero .ln:nth-child(3)>span{animation-delay:.2s}
-@keyframes lineUp{from{transform:translateY(108%)}}
-html.js .hero .fade{animation:fadeUp .9s var(--ease-out) .35s both}
-html.js .hero .fade.f2{animation-delay:.48s}
-html.js .hero .fade.f3{animation-delay:.6s}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}}
-.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .perks{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
 .perks li{position:relative;padding-left:18px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .perks li::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-4px;border-radius:50%;background:var(--olive)}
 
-.collage{position:relative;justify-self:center;width:min(100%,440px);aspect-ratio:440/620}
-.capsule{position:absolute;inset:0 0 0 14%;border-radius:var(--r-pill);overflow:hidden;background:var(--alt);box-shadow:var(--sh-2)}
-.capsule img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-html.js .capsule{animation:curtain 1.5s var(--ease-out) .15s both}
-html.js .capsule img{animation:settle 1.9s var(--ease-out) .15s both}
-@keyframes curtain{from{clip-path:inset(100% 0 0 0 round 999px)}to{clip-path:inset(0 0 0 0 round 999px)}}
-@keyframes settle{from{transform:scale(1.22)}}
-.disc{position:absolute;left:0;bottom:7%;width:44%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:8px solid var(--bg);background:var(--alt);box-shadow:var(--sh-1)}
-.disc img{width:100%;height:100%;object-fit:cover;object-position:50% 46%}
-html.js .disc{animation:fadeUp 1s var(--ease-out) .7s both}
-.seal{position:absolute;right:-4%;top:5%;width:31%;aspect-ratio:1;border-radius:50%;background:var(--night);color:var(--on-night);display:grid;place-items:center;box-shadow:var(--sh-1)}
-.seal svg{position:absolute;inset:7%;width:86%;height:86%;animation:spin 26s linear infinite}
-.seal text{font:500 10.4px var(--sans);letter-spacing:.3em;fill:currentColor;text-transform:uppercase}
-.seal b{font-family:var(--display);font-weight:500;font-size:clamp(22px,2.6vw,34px);letter-spacing:.02em}
-@keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:860px){
-  .hero .wrap{grid-template-columns:1fr}
-  .hero h1{max-width:10ch}
-  .collage{width:min(84%,340px);margin-top:8px}
 }
 
 /* Cinta */
@@ -333,6 +303,13 @@ footer .bottom a{text-underline-offset:4px}
 .bar .btn.outline{flex:0 0 auto;padding:0 22px}
 @media(max-width:860px){.bar{display:flex}}
 
+/* Pestañas de sede */
+.sedes{display:flex;justify-content:center;align-items:flex-end;gap:6px;background:var(--night);padding:8px var(--gutter) 0}
+.sedes a{flex:0 1 240px;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 12px;border-radius:14px 14px 0 0;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;text-align:center;text-decoration:none;color:var(--muted-night);transition:background-color var(--t-ui) ease,color var(--t-ui) ease}
+.sedes a[aria-current="true"]{background:var(--bg);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.sedes a:not([aria-current]):hover{color:var(--on-night)}}
+.hero .demo-note{border-radius:var(--r-m)}
+
 /* Etiqueta de propuesta */
 .proposal{background:var(--night-2);color:var(--muted-night);font-size:12.5px;letter-spacing:.06em;text-align:center;padding:9px 16px;line-height:1.4}
 .proposal b{color:var(--on-night);font-weight:500}
@@ -358,8 +335,46 @@ html.js .rv.d1{transition-delay:.07s}html.js .rv.d2{transition-delay:.14s}html.j
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   html.js .rv{transform:none;transition:opacity .4s ease}
-  html.js .hero .ln>span,html.js .hero .fade,html.js .capsule,html.js .capsule img,html.js .disc,.seal svg,.track,dialog.sheet[open],details[open] p{animation:none}
   .track{flex-wrap:wrap;width:auto;justify-content:center;row-gap:8px}
   .track span[aria-hidden]{display:none}
 }
-@media print{.nav,.bar,.proposal,.marquee{display:none}}
+@media print{.nav,.sedes,.bar,.proposal,.marquee{display:none}}
+
+/* Portada: titular grande, foto ancha, datos debajo */
+.hero .wrap{display:block}
+.hero h1{font-size:clamp(52px,8.2vw,112px);line-height:.96;letter-spacing:-.022em;text-align:center;max-width:none;margin:0 0 clamp(28px,4vw,52px)}
+.hero-photo{margin:0;border-radius:var(--r-l);overflow:hidden;aspect-ratio:2/1;background:var(--alt);box-shadow:var(--sh-2)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+html.js .hero-photo{animation:fadeUp .9s var(--ease-out) both}
+.hero-foot{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,6vw,88px);align-items:start;margin-top:clamp(32px,4vw,56px)}
+.hero-place{font-family:var(--display);font-size:var(--fs-h3);line-height:1.25;margin-bottom:14px}
+.hero .lede{color:var(--muted);max-width:56ch}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero .perks{margin-top:26px}
+@media(max-width:860px){
+  .hero-foot{grid-template-columns:1fr}
+  .hero-photo{aspect-ratio:4/3}
+  .hero h1{text-align:left}
+}
+
+/* Menos plantilla: sin cursivas sueltas, sin apariciones al bajar, sin cinta en movimiento */
+h1 em,h2 em,h3 em{font-style:normal;color:inherit}
+html.js .rv,html.js .rv.on{opacity:1;transform:none;transition:none}
+.track{animation:none;width:auto;flex-wrap:wrap;justify-content:center;row-gap:8px}
+.track span[aria-hidden]{display:none}
+.track span::after{display:none}
+.track span{margin-right:0;padding-inline:clamp(12px,1.8vw,26px)}
+.step .n{font-size:clamp(40px,4vw,52px);opacity:1}
+.track span{font-style:normal}
+.inside{grid-template-columns:minmax(0,1fr)}
+.inside .copy{max-width:62ch}
+@media(max-width:860px){
+  .hero-photo{aspect-ratio:8/5}
+  .hero-foot{display:flex;flex-direction:column;gap:0}
+  .hero-foot>div{display:contents}
+  .hero-place{order:1}
+  .hero .actions{order:2;margin:4px 0 24px}
+  .hero .lede{order:3}
+  .hero .perks{order:4}
+  .hero .demo-note{order:5}
+}
