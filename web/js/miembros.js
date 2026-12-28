@@ -313,5 +313,10 @@
   var segs = [$('#m-sede'), $('#m-tipo')];
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(function (x) { x.forEach(function (y) { marca(y.target); }); }); segs.forEach(function (c) { ro.observe(c); }); }
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { segs.forEach(marca); });
-  if (location.hash.indexOf('#member-') === 0 && uno(location.hash.slice(8))) { box.scrollIntoView({ behavior: 'instant' }); abrir(location.hash.slice(8)); }
+  /* Enlace directo a una ficha: espera a que estén sus estilos */
+  function directo() {
+    var id = location.hash.indexOf('#member-') === 0 && location.hash.slice(8);
+    if (id && uno(id) && !abierto) { box.scrollIntoView({ behavior: 'instant' }); abrir(id); }
+  }
+  if (d.readyState === 'complete') directo(); else window.addEventListener('load', directo);
 })();

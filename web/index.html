@@ -28,6 +28,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap"></noscript>
 <link rel="stylesheet" href="css/estilo.css">
+<!-- El directorio está muy abajo: sus estilos no frenan la portada -->
+<link rel="stylesheet" href="css/miembros.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="css/miembros.css"></noscript>
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {
@@ -546,6 +549,6 @@
 
 <script src="js/es.js" defer></script>
 <script src="js/app.js" defer></script>
-<script src="js/miembros.js" defer></script>
+<script src="js/miembros.js" defer fetchpriority="low"></script>
 </body>
 </html>
