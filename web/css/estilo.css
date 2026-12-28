@@ -630,6 +630,6 @@ h1,h2,h3{letter-spacing:-.014em}
 /* Itálica como la de su Instagram: solo en la banda y en las dos frases cortas. Los títulos siguen en Forum */
 .track span,.vibe,footer .tag{font-family:var(--italica);font-style:italic;font-weight:400;letter-spacing:0}
 .track span{font-size:clamp(27px,2.8vw,38px)}
-@media(max-width:480px){.track span{padding-inline:10px}}
+@media(max-width:480px){.track{padding-inline:12px}.track span{padding-inline:10px}}
 .vibe{font-size:clamp(26px,2.7vw,36px);line-height:1.2}
 footer .tag{font-size:32px}
