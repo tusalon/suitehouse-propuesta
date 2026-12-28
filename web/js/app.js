@@ -235,7 +235,7 @@
     splitWords(h1);
     /* Espera a la letra de la marca, pero nunca más de 0,4 s */
     var go = function () { h1.classList.add('ready'); };
-    if (d.fonts && d.fonts.load) d.fonts.load('1em "SH Leony"').then(go, go);
+    if (d.fonts && d.fonts.load) d.fonts.load('1em Forum').then(go, go);
     setTimeout(go, 400);
   } else { h1.classList.add('ready'); }
   whenLoaded($('img', photo), function () { photo.classList.add('on'); });

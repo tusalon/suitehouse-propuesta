@@ -1,6 +1,5 @@
-/* Fuentes de suitehouseandco.com, cargadas desde su web (solo en la muestra) */
-@font-face{font-family:"SH Leony";src:url("https://static.wixstatic.com/ufonts/870128_5b10ed3defd94c7eab4c83bdc15b9359/woff2/file.woff2") format("woff2"),url("https://static.wixstatic.com/ufonts/870128_5b10ed3defd94c7eab4c83bdc15b9359/woff/file.woff") format("woff");font-display:swap}
-@font-face{font-family:"SH Elgraine";src:url("https://static.wixstatic.com/ufonts/50af71_6445ca56b77e4c9d968f94dc73d6aef9/woff2/file.woff2") format("woff2"),url("https://static.wixstatic.com/ufonts/50af71_6445ca56b77e4c9d968f94dc73d6aef9/woff/file.woff") format("woff");font-display:swap}
+/* Títulos en Forum (licencia abierta, Google Fonts); textos en Glacial Indifference, la letra de suitehouseandco.com, cargada desde su web (solo en la muestra) */
+@font-face{font-family:"Forum";src:url("https://fonts.gstatic.com/s/forum/v19/6aey4Ky-Vb8Ew8IROpI43XnS.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"SH Glacial";src:url("https://static.wixstatic.com/ufonts/0db6a8_7d9658992ed449eca90e138121827d8e/woff2/file.woff2") format("woff2"),url("https://static.wixstatic.com/ufonts/0db6a8_7d9658992ed449eca90e138121827d8e/woff/file.woff") format("woff");font-display:swap}
 /* Suite House & Co — propuesta de rediseño · LR Agency
    Dirección: lujo sereno (piedra cálida, blanco roto, verde oliva), editorial y arquitectónico.
@@ -13,8 +12,7 @@
   --on-night:#f3efe6; --muted-night:rgba(243,239,230,.72); --line-night:rgba(243,239,230,.18);
   --olive:#838468; --olive-deep:#5a5c43; --sand:#d8cdb9;
 
-  --display:"SH Leony","Cormorant Garamond",Georgia,"Times New Roman",serif;
-  --text:"SH Elgraine","Jost",system-ui,sans-serif;
+  --display:"Forum",Georgia,"Times New Roman",serif;
   --sans:"SH Glacial","Jost",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --fs-hero:clamp(46px,7vw,100px);
   --fs-h2:clamp(36px,5.4vw,68px);
@@ -83,7 +81,7 @@ h1 em,h2 em{font-style:italic;font-weight:400;color:var(--olive)}
 }
 
 /* Navegación */
-.nav{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:saturate(150%) blur(14px);-webkit-backdrop-filter:saturate(150%) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s ease}
+.nav{position:sticky;top:0;z-index:60;background:rgba(250,248,244,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s ease}
 .nav.solid{border-bottom-color:var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
 .brand{display:block;flex:none}
@@ -379,11 +377,11 @@ h1 em,h2 em,h3 em{font-style:normal;color:inherit}
   .hero .demo-note{order:5}
 }
 
-/* Elgraine es muy fina: solo en entradillas grandes y en tinta plena */
-.lede,.first{font-family:var(--text);font-size:clamp(22px,1vw + 16px,25px)}
+/* Entradillas: en la letra de texto, un punto más grandes y en tinta plena */
+.lede,.first{font-size:clamp(18px,.7vw + 14px,21px);line-height:1.6;letter-spacing:-.002em}
 .lede,.hero .lede,.first{color:var(--ink)}
 .on-dark .lede{color:inherit}
-/* Leony y Elgraine son muy finas: datos, preguntas y texto sobre oscuro van en Glacial */
+/* Datos, preguntas y texto sobre oscuro van en Glacial */
 .dato a,.dato span{font-family:var(--sans);font-size:clamp(19px,1.6vw,23px)}
 summary,.hero-place{font-family:var(--sans);font-weight:400}
 summary{font-size:clamp(18px,1.5vw,21px)}
@@ -527,8 +525,9 @@ summary{font-size:clamp(18px,1.5vw,21px)}
   @supports (animation-timeline:view()){
     /* Especialidades: las palabras se juntan en el centro */
     .marquee{view-timeline:--banda block}
-    .track span{animation:juntar linear both;animation-timeline:--banda;animation-range:entry 0% cover 42%;--de:14vw}
-    .track span:nth-child(odd){--de:-14vw}
+    .track span{animation:juntar linear both;animation-timeline:--banda;animation-range:entry 0% cover 42%;--de:5vw}
+    /* en pantallas estrechas cada palabra llega desde un poco más lejos que la anterior: así nunca se montan */
+    .track span:nth-child(2){--de:8vw}.track span:nth-child(3){--de:11vw}.track span:nth-child(4){--de:14vw}.track span:nth-child(5){--de:17vw}.track span:nth-child(6){--de:20vw}.track span:nth-child(7){--de:23vw}.track span:nth-child(8){--de:26vw}
     @media(min-width:900px){.track span:nth-child(-n+4){--de:-16vw}.track span:nth-child(n+5){--de:16vw}}
 
     /* La Casa: la misión se enciende y se asienta palabra por palabra.
@@ -617,3 +616,11 @@ summary{font-size:clamp(18px,1.5vw,21px)}
   .thumb.live,.links,.links.open{transition:none}
   details::details-content{transition:opacity .22s ease}
 }
+
+/* Ajustes de Forum: tiene más cuerpo que la letra anterior, así que va un punto más pequeña y más junta */
+h1,h2,h3{letter-spacing:-.014em}
+.hero h1{font-size:clamp(50px,7.9vw,108px);letter-spacing:-.026em}
+.member h3{font-size:25px}
+.track span{font-size:clamp(24px,2.5vw,33px)}
+.stat b{font-weight:400}
+.vibe,footer .tag{font-style:normal}
