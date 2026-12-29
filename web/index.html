@@ -31,6 +31,8 @@
 <!-- El directorio está muy abajo: sus estilos no frenan la portada -->
 <link rel="stylesheet" href="css/miembros.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="css/miembros.css"></noscript>
+<link rel="stylesheet" href="css/paseo.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="css/paseo.css"></noscript>
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {
@@ -295,6 +297,28 @@
   </div>
 </section>
 
+<!-- Paseo 3D: solo se descarga al tocar el botón (../paseos-3d/) -->
+<section id="walk" class="walk" aria-labelledby="h-walk">
+  <div class="walk-stage" aria-hidden="true">
+    <picture class="walk-pic on" data-walk="Pembroke Pines"><source media="(max-width:860px)" srcset="img/paseo/pines-tel.webp" width="960" height="1000"><img src="img/paseo/pines.webp" alt="" width="2000" height="1100" loading="lazy" decoding="async"></picture>
+    <picture class="walk-pic" data-walk="Doral"><source media="(max-width:860px)" srcset="img/paseo/doral-tel.webp" width="960" height="1000"><img src="img/paseo/doral.webp" alt="" width="2000" height="1100" loading="lazy" decoding="async"></picture>
+  </div>
+  <div class="wrap">
+    <div class="walk-copy">
+      <header class="sec-head">
+        <h2 id="h-walk" data-i18n="walk.h2">Step inside before you visit.</h2>
+        <p class="lede" data-i18n="walk.p">See the lobby, the lounge, the hallway and a suite in 3D. Pick your craft and the furniture changes.</p>
+      </header>
+      <div class="walk-seg" role="group" aria-label="Choose the location" data-i18n-attrs="aria-label:walk.sede">
+        <button type="button" data-walk="Pembroke Pines" aria-pressed="true">Pembroke Pines</button>
+        <button type="button" data-walk="Doral" aria-pressed="false">Doral</button>
+      </div>
+      <a class="btn" id="walk-open" href="../paseos-3d/index.html" data-i18n="walk.cta">Step inside</a>
+      <p class="demo-note" data-i18n="walk.note">LR Agency proposal: an approximate 3D recreation, made without floor plans or measurements.</p>
+    </div>
+  </div>
+</section>
+
 <section id="how" aria-labelledby="h-how">
   <div class="wrap">
     <header class="sec-head">
@@ -487,6 +511,7 @@
       <nav aria-label="Footer">
         <a href="#suites" data-i18n="nav.suites">Suites</a>
         <a href="#house" data-i18n="nav.house">The House</a>
+        <a href="#walk" data-i18n="nav.walk">3D walk</a>
         <a href="#how" data-i18n="nav.how">How it works</a>
         <a href="#members" data-i18n="nav.members">Members</a>
         <a href="#team" data-i18n="nav.team">Team</a>
@@ -509,6 +534,8 @@
 
 <dialog class="m-ficha" id="m-ficha" aria-labelledby="m-nombre"><div class="m-hoja" id="m-hoja"></div></dialog>
 <div class="m-toast" id="m-toast" role="status" popover="manual"></div>
+
+<dialog class="walk-sheet" id="walk-sheet" aria-label="3D walk" data-i18n-attrs="aria-label:nav.walk"><button type="button" class="walk-x" id="walk-x" aria-label="Close" data-i18n-attrs="aria-label:walk.x"></button></dialog>
 
 <dialog class="sheet" id="policies" aria-labelledby="pol-title">
   <button class="x" type="button" id="close-policies" aria-label="Close">×</button>
@@ -550,5 +577,6 @@
 <script src="js/es.js" defer></script>
 <script src="js/app.js" defer></script>
 <script src="js/miembros.js" defer fetchpriority="low"></script>
+<script src="js/paseo.js" defer></script>
 </body>
 </html>

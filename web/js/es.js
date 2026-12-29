@@ -84,6 +84,14 @@ window.SH_ES = {
   "a.13": "Servicios básicos incluidos",
   "amen.vibe": "Empoderamiento. Energía positiva.",
 
+  "nav.walk": "Paseo 3D",
+  "walk.h2": "Entra en la Casa antes de visitarla.",
+  "walk.p": "Mira en 3D la entrada, la sala, el pasillo y una suite. Elige tu oficio y cambian los muebles.",
+  "walk.sede": "Elige la sede",
+  "walk.cta": "Entrar en la Casa",
+  "walk.note": "Propuesta de LR Agency: recreación 3D orientativa, sin medidas ni planos del local.",
+  "walk.x": "Cerrar el paseo",
+
   "how.h2": "De la primera visita a <em>tus propias llaves.</em>",
   "how.s1t": "Haz una visita",
   "how.s1p": "Agenda una llamada o una visita en persona con uno de nuestros agentes de leasing para conocer Suite House y elegir tu suite.",

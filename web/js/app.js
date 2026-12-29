@@ -321,6 +321,14 @@
     }
   }
 
+  /* Los dibujos de las suites se piden dos pantallas antes, para que ya estén cuando llega su tarjeta */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es, o) {
+      if (!es[0].isIntersecting) return;
+      o.disconnect(); $$('.suite .icon').forEach(function (i) { i.loading = 'eager'; });
+    }, { rootMargin: '200% 0px' }).observe($('#suites'));
+  }
+
   /* Normas en una ventana */
   var dlg = $('#policies');
   $('#open-policies').addEventListener('click', function () {

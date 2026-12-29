@@ -458,9 +458,12 @@ summary{font-size:clamp(18px,1.5vw,21px)}
   .stat.in b{animation:asomar 1s var(--ease-out) both;animation-delay:calc(.25s + var(--d,0)*90ms)}
   .stat.in span{animation:llegar .7s var(--ease-out) both;animation-delay:calc(.45s + var(--d,0)*90ms)}
 
-  /* Suites: cada ilustración se dibuja al llegar su tarjeta */
-  html.mov .suite:not(.in) .icon{clip-path:inset(0 100% 0 0)}
-  .suite.in .icon{animation:dibujar 1.3s .1s var(--ease-in-out) both}
+  /* Suites: en pantalla ancha, cada ilustración se dibuja al llegar su tarjeta.
+     En teléfono y tableta llega ya dibujada con ella: si espera, se ve como un retraso */
+  @media(min-width:1021px){
+    html.mov .suite:not(.in) .icon{clip-path:inset(0 100% 0 0)}
+    .suite.in .icon{animation:dibujar .6s var(--ease-out) both}
+  }
 
   /* Comodidades: la lista se escribe fila por fila y la foto se abre desde abajo */
   .amen-col.in li::before{animation:trazar .8s var(--ease-in-out) both;animation-delay:calc(var(--i)*60ms + var(--d,0)*140ms)}
@@ -546,7 +549,7 @@ summary{font-size:clamp(18px,1.5vw,21px)}
       .suites-grid{display:flex;gap:var(--gap);box-sizing:border-box;width:var(--fila);height:508px;padding-inline:var(--side);animation:viaje linear both;animation-timeline:--suites;animation-range:contain 3% contain 97%}
       .suite{flex:0 0 var(--card)}
       .suite .icon{width:168px;height:168px;right:0;top:0}
-      .suite.in .icon{animation:dibujar 1.3s .1s var(--ease-in-out) both,flotar linear both;animation-timeline:auto,--suites;animation-range:normal,contain 0% contain 100%}
+      .suite.in .icon{animation:dibujar .6s var(--ease-out) both,flotar linear both;animation-timeline:auto,--suites;animation-range:normal,contain 0% contain 100%}
       .suites-line{display:block;height:1px;margin:38px var(--side) 0;background:var(--line-night)}
       .suites-line span{display:block;height:3px;margin-top:-1px;position:relative;top:-1px;border-radius:3px;background:var(--sand);transform-origin:0 50%;animation:avance linear both;animation-timeline:--suites;animation-range:contain 0% contain 100%}
     }

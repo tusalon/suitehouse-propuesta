@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Paseo 3D de Doral (ejemplo) | Suite House &amp; Co</title>
+<meta name="description" content="Propuesta de LR Agency: recreación 3D orientativa de Suite House &amp; Co en Doral.">
+<!-- Vista previa de LR Agency: no debe indexarse -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#faf7f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%233b352a'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='26' fill='%23f6efe4'%3ESH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<p class="aviso" data-t="aviso"></p>
+<main>
+  <section class="paseo cima" id="paseo" aria-labelledby="h1">
+    <div class="escena" id="escena">
+      <picture id="cuadro"><source media="(max-aspect-ratio: 1/1)" srcset="img/v0.jpg"><img src="img/h0.jpg" alt="" width="1440" height="900"></picture>
+      <canvas id="lienzo" tabindex="-1" aria-hidden="true"></canvas>
+      <div class="capa">
+        <header class="cab">
+          <span class="marca">Suite House &amp; Co</span>
+          <nav class="seg sedes" id="sedes">
+            <a href="../index.html">Pembroke Pines</a>
+            <a href="index.html" aria-current="page">Doral</a>
+          </nav>
+          <div class="lang" role="group" aria-label="Idioma / Language">
+            <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+            <button type="button" data-lang="es" lang="es" aria-label="Español">ES</button>
+          </div>
+        </header>
+        <p class="pista" id="pista" data-t="pista" hidden></p>
+        <div class="intro" id="intro">
+          <h1 id="h1" data-t="h1"></h1>
+          <p data-t="intro"></p>
+          <button type="button" class="btn" id="entrar"></button>
+        </div>
+        <div class="mando" id="mando" hidden>
+          <div class="dice" id="dice" role="status"><h2 id="titulo"></h2><p id="texto"></p></div>
+          <div class="muebles" id="muebles"><div><div class="seg" id="servicio" role="group"></div></div></div>
+          <div class="seg paradas" id="paradas" role="group"></div>
+          <p class="nota"><span data-t="nota"></span> <button type="button" class="enlace" id="ver3d" data-t="ver3d" hidden></button></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="fin" id="fin" aria-labelledby="h-fin">
+    <div class="wrap">
+      <div>
+        <h2 id="h-fin" data-t="fin.h"></h2>
+        <p data-t="fin.p"></p>
+        <button type="button" class="btn claro" id="visita" data-t="fin.b"></button>
+      </div>
+      <dl>
+        <div><dt data-t="real.t"></dt><dd data-t="real.d"></dd></div>
+        <div><dt data-t="rec.t"></dt><dd data-t="rec.d"></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+<p class="toast" id="toast" role="status"></p>
+<script src="textos.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>
